@@ -8,15 +8,13 @@ const { sendEmail } = require('./_lib/email');
 const seedPosts = require('./_data/seed-posts.json');
 const referrals = require('./_data/referrals.json');
 
+// 历史分类 slug 现在已是真实分类（ai-writing / ai-image / ai-video / ai-office /
+// ai-agent / ai-coding / ai-model），因此这里只保留真正需要迁移的旧路径，避免把
+// 新分类页 301 走。
 const LEGACY_CATEGORY_REDIRECTS = {
-  'ai-chat': 'ai-tools',
-  'ai-coding': 'ai-tools',
-  'ai-agent': 'ai-tools',
-  'ai-writing': 'ai-tools',
-  'ai-image': 'ai-tools',
-  'ai-video': 'ai-tools',
-  'ai-office': 'ai-tools',
-  'ai-model': 'ai-tools',
+  'ai-chat': 'ai-chatbot',
+  'ai-tool': 'ai-tools',
+  'tools': 'ai-tools',
 };
 
 const STATIC_PATHS = [
@@ -498,9 +496,16 @@ async function renderCategory(env, request, config, posts, slug) {
   const category = postsLib.CATEGORIES.find((c) => c.slug === slug);
   if (!category) return render404(env, request, config, postsLib.getPublished(posts));
   const published = postsLib.getPublished(posts);
-  const items = published.filter((p) => p.category === category.slug);
-  if (category.slug === 'ai-tools') items.sort(toolSort);
+  const items = category.aggregate
+    ? published.filter((p) => p.kind === 'tool')
+    : published.filter((p) => p.category === category.slug);
+  if (category.kind === 'tool') items.sort(toolSort);
   const locals = await commonLocals(env, request, config, published, `/category/${category.slug}`);
+  const subtitle = category.kind === 'news'
+    ? '模型发布、Agent 生态与厂商动态，帮你快速跟上 AI 新变化。'
+    : category.aggregate
+      ? '按热度收录的 AI 产品总览，可按写作、图像、视频、编程等细分分类继续筛选。'
+      : `${category.name}：收录真实可用的产品，官网入口、价格门槛与上手路径一次讲清。`;
   return renderPage(env, request, config, {
     ...locals,
     view: 'list',
@@ -509,13 +514,10 @@ async function renderCategory(env, request, config, posts, slug) {
     canonical: `${config.siteUrl}/category/${category.slug}/`,
     currentPath: `/category/${category.slug}/`,
     title: category.name,
-    subtitle:
-      category.slug === 'ai-news'
-        ? '模型发布、Agent 生态与厂商动态，帮你快速跟上 AI 新变化。'
-        : '只收录真正值得用起来的 AI 产品，官网与上手路径一次讲清。',
+    subtitle,
     items,
     emptyText:
-      category.slug === 'ai-news'
+      category.kind === 'news'
         ? '该分类暂时还没有资讯，稍后再来看看。'
         : '该分类暂时还没有工具，稍后再来看看。',
   });
@@ -527,7 +529,9 @@ async function renderTool(env, request, config, posts, slug) {
   const published = postsLib.getPublished(posts);
   const related = postsLib.relatedPosts(posts, post);
   const { prev, next } = postsLib.neighbors(posts, post);
-  const latest = published.slice(0, 8);
+  // 侧栏「最新内容」只展示 AI 资讯；资讯为空时才回退到全部内容。
+  const newsLatest = published.filter((p) => p.kind === 'news');
+  const latest = (newsLatest.length ? newsLatest : published).slice(0, 8);
   const toc = (post.sections || []).map((s, i) => ({ id: `sec-${i + 1}`, heading: s.heading }));
   const url = `${config.siteUrl}/tool/${post.slug}/`;
   const faq = (post.faq || []).map((f) => ({

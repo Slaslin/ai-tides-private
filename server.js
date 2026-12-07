@@ -163,7 +163,9 @@ app.get('/tool/:slug', async (req, res, next) => {
     const published = store.getPublished(posts);
     const related = store.relatedPosts(posts, post);
     const { prev, next: nextPost } = store.neighbors(posts, post);
-    const latest = published.slice(0, 8);
+    // 侧栏「最新内容」只展示 AI 资讯；资讯为空时才回退到全部内容。
+    const newsLatest = published.filter((p) => p.kind === 'news');
+    const latest = (newsLatest.length ? newsLatest : published).slice(0, 8);
     const toc = (post.sections || []).map((s, i) => ({ id: headingId(i), heading: s.heading }));
     await renderPage(res, 'tool', {
       ...commonLocals(req),
@@ -186,33 +188,34 @@ app.get('/tool/:slug', async (req, res, next) => {
 app.get('/category/:slug', async (req, res, next) => {
   try {
     const legacyRedirects = {
-      'ai-chat': 'ai-tools',
-      'ai-coding': 'ai-tools',
-      'ai-agent': 'ai-tools',
-      'ai-writing': 'ai-tools',
-      'ai-image': 'ai-tools',
-      'ai-video': 'ai-tools',
-      'ai-office': 'ai-tools',
-      'ai-model': 'ai-tools',
+      'ai-chat': 'ai-chatbot',
+      'ai-tool': 'ai-tools',
+      tools: 'ai-tools',
     };
     if (legacyRedirects[req.params.slug]) {
       return res.redirect(301, `/category/${legacyRedirects[req.params.slug]}/`);
     }
     const category = store.CATEGORIES.find((c) => c.slug === req.params.slug);
     if (!category) return res.status(404).render('layout', { ...commonLocals(req), body: '<main class="page-404"><h1>未找到该分类</h1></main>' });
-    const items = store.getPublished(posts).filter((p) => p.category === category.slug);
-    if (category.slug === 'ai-tools') items.sort(toolSort);
+    const publishedAll = store.getPublished(posts);
+    const items = category.aggregate
+      ? publishedAll.filter((p) => p.kind === 'tool')
+      : publishedAll.filter((p) => p.category === category.slug);
+    if (category.kind === 'tool') items.sort(toolSort);
+    const categorySubtitle = category.kind === 'news'
+      ? '模型发布、Agent 生态与厂商动态，帮你快速跟上 AI 新变化。'
+      : category.aggregate
+        ? '按热度收录的 AI 产品总览，可按写作、图像、视频、编程等细分分类继续筛选。'
+        : `${category.name}：收录真实可用的产品，官网入口、价格门槛与上手路径一次讲清。`;
     await renderPage(res, 'list', {
       ...commonLocals(req),
       pageTitle: `${category.name} - ${SITE_NAME}`,
       pageDescription: `浏览 ${category.name} 分类下的最新 AI 资讯与工具内容。`,
       canonical: `${SITE_URL}/category/${category.slug}/`,
       title: category.name,
-      subtitle: category.slug === 'ai-news'
-        ? '模型发布、Agent 生态与厂商动态，帮你快速跟上 AI 新变化。'
-        : '只收录真正值得用起来的 AI 产品，官网与上手路径一次讲清。',
+      subtitle: categorySubtitle,
       items,
-      emptyText: category.slug === 'ai-news'
+      emptyText: category.kind === 'news'
         ? '该分类暂时还没有资讯，稍后再来看看。'
         : '该分类暂时还没有工具，稍后再来看看。',
     });

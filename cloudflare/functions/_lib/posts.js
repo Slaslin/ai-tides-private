@@ -1,19 +1,43 @@
 const { toAsciiSlug, sanitizeHtml } = require('./utils');
 
+// AI 工具子分类（对齐主流 AI 工具导航的分类习惯，覆盖写作、图像、视频、音频、
+// 办公、设计、智能体、聊天、编程、搜索、开发平台、训练模型、学习、检测、提示指令）。
+const TOOL_CATEGORIES = [
+  { slug: 'ai-writing', name: 'AI写作工具' },
+  { slug: 'ai-image', name: 'AI图像工具' },
+  { slug: 'ai-video', name: 'AI视频工具' },
+  { slug: 'ai-audio', name: 'AI音频工具' },
+  { slug: 'ai-office', name: 'AI办公工具' },
+  { slug: 'ai-design', name: 'AI设计工具' },
+  { slug: 'ai-agent', name: 'AI智能体' },
+  { slug: 'ai-chatbot', name: 'AI聊天助手' },
+  { slug: 'ai-coding', name: 'AI编程工具' },
+  { slug: 'ai-search', name: 'AI搜索引擎' },
+  { slug: 'ai-dev', name: 'AI开发平台' },
+  { slug: 'ai-model', name: 'AI训练模型' },
+  { slug: 'ai-learn', name: 'AI学习网站' },
+  { slug: 'ai-detect', name: 'AI内容检测' },
+  { slug: 'ai-prompt', name: 'AI提示指令' },
+].map((c) => ({ ...c, kind: 'tool', group: 'tools' }));
+
 const CATEGORIES = [
-  { slug: 'ai-tools', name: 'AI工具', kind: 'tool' },
-  { slug: 'ai-news', name: 'AI资讯', kind: 'news' },
+  // aggregate: 聚合全部工具，不参与 posts.category 存储，只用于 /category/ai-tools/ 总览页
+  { slug: 'ai-tools', name: 'AI工具', kind: 'tool', group: 'tools', aggregate: true },
+  ...TOOL_CATEGORIES,
+  { slug: 'ai-news', name: 'AI资讯', kind: 'news', group: 'news' },
 ];
 
 const LEGACY_CATEGORY_SLUGS = {
-  'ai-chat': 'ai-tools',
-  'ai-coding': 'ai-tools',
-  'ai-agent': 'ai-tools',
-  'ai-writing': 'ai-tools',
-  'ai-image': 'ai-tools',
-  'ai-video': 'ai-tools',
-  'ai-office': 'ai-tools',
-  'ai-model': 'ai-tools',
+  'ai-chat': 'ai-chatbot',
+  'ai-coding': 'ai-coding',
+  'ai-agent': 'ai-agent',
+  'ai-writing': 'ai-writing',
+  'ai-image': 'ai-image',
+  'ai-video': 'ai-video',
+  'ai-office': 'ai-office',
+  'ai-model': 'ai-model',
+  'ai-design': 'ai-design',
+  'ai-audio': 'ai-audio',
 };
 
 function normalizePost(input, now = new Date().toISOString()) {
@@ -150,7 +174,9 @@ function categoryStats(posts) {
   const published = getPublished(posts);
   return CATEGORIES.map((c) => ({
     ...c,
-    count: published.filter((p) => p.category === c.slug).length,
+    count: c.aggregate
+      ? published.filter((p) => p.kind === 'tool').length
+      : published.filter((p) => p.category === c.slug).length,
   })).filter((c) => c.count > 0);
 }
 

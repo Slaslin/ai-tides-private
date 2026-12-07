@@ -140,16 +140,13 @@ function routesFile() {
 }
 
 function redirectsFile() {
+  // 旧分类（ai-chat / ai-coding / ai-writing ...）现在本身就是真实分类页，
+  // 不能再 301 到 ai-tools，否则新分类会被原地跳走。
   return [
     '/search /search/ 301',
-    '/category/ai-chat* /category/ai-tools/ 301',
-    '/category/ai-coding* /category/ai-tools/ 301',
-    '/category/ai-agent* /category/ai-tools/ 301',
-    '/category/ai-writing* /category/ai-tools/ 301',
-    '/category/ai-image* /category/ai-tools/ 301',
-    '/category/ai-video* /category/ai-tools/ 301',
-    '/category/ai-office* /category/ai-tools/ 301',
-    '/category/ai-model* /category/ai-tools/ 301',
+    '/category/ai-chat* /category/ai-chatbot/ 301',
+    '/category/ai-tool /category/ai-tools/ 301',
+    '/category/tools /category/ai-tools/ 301',
   ].join('\n') + '\n';
 }
 

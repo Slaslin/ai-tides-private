@@ -2163,3 +2163,102 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── 分类下拉导航（2026-12 细分分类） ── */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-drop-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.nav-dropdown:hover .nav-drop-trigger,
+.nav-dropdown:focus-within .nav-drop-trigger {
+  color: var(--accent);
+}
+
+.nav-drop-caret {
+  width: 14px;
+  height: 14px;
+}
+
+.nav-drop-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  gap: 2px;
+  min-width: 340px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+  z-index: 80;
+}
+
+.nav-drop-menu::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.nav-dropdown:hover .nav-drop-menu,
+.nav-dropdown:focus-within .nav-drop-menu {
+  display: grid;
+}
+
+.nav-drop-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.nav-drop-menu a:hover,
+.nav-drop-menu a.active {
+  background: var(--surface-muted, #f1f5f9);
+  color: var(--accent);
+}
+
+.nav-drop-menu em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink-faint, #94a3b8);
+}
+
+.category-bar a.active {
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .nav-drop-menu {
+    grid-template-columns: 1fr;
+    min-width: 220px;
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}

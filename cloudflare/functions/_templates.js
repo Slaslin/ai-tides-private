@@ -44,7 +44,7 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"baidu-site-verification\" content=\"codeva-kPI4fbXpAn\" />\n  <title><%= pageTitle || siteName %></title>\n  <meta name=\"description\" content=\"<%= pageDescription || siteTagline %>\">\n  <link rel=\"canonical\" href=\"<%= canonical || siteUrl %>\">\n  <meta property=\"og:site_name\" content=\"<%= siteName %>\">\n  <meta property=\"og:title\" content=\"<%= pageTitle || siteName %>\">\n  <meta property=\"og:description\" content=\"<%= pageDescription || siteTagline %>\">\n  <meta property=\"og:url\" content=\"<%= canonical || siteUrl %>\">\n  <meta property=\"og:type\" content=\"website\">\n  <meta name=\"twitter:card\" content=\"summary\">\n  <% if (jsonLd) { %><script type=\"application/ld+json\"><%- jsonLd %></script><% } %>\n   <link rel=\"stylesheet\" href=\"/styles.css?v=20260819.02\">\n  <link rel=\"alternate\" type=\"application/rss+xml\" title=\"<%= siteName %> RSS\" href=\"<%= siteUrl %>/rss.xml\">\n  <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n  <% if (adsenseClient) { %>\n  <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= adsenseClient %>\" crossorigin=\"anonymous\"></script>\n  <% } %>\n  <% if (googleAnalyticsId) { %>\n  <script async src=\"https://www.googletagmanager.com/gtag/js?id=<%= googleAnalyticsId %>\"></script>\n  <script>\n    window.dataLayer = window.dataLayer || [];\n    function gtag(){dataLayer.push(arguments);}\n    gtag('js', new Date());\n    gtag('config', '<%= googleAnalyticsId %>');\n  </script>\n  <% } %>\n</head>\n<body>\n  <header class=\"site-header\">\n    <div class=\"container header-inner\">\n      <a class=\"brand\" href=\"/\">\n        <span class=\"brand-mark\">AI</span>\n        <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n      </a>\n      <nav class=\"nav-links\" aria-label=\"主导航\">\n        <% categories.slice(0, 6).forEach(function(c) { %>\n          <a href=\"/category/<%= c.slug %>/\" class=\"<%= currentPath.startsWith('/category/' + c.slug) ? 'active' : '' %>\"><%= c.name %></a>\n        <% }) %>\n        <a href=\"/partner/\" class=\"<%= currentPath.startsWith('/partner') ? 'active' : '' %>\">收录与合作</a>\n        <a href=\"/about/\" class=\"<%= currentPath.startsWith('/about') ? 'active' : '' %>\">关于我们</a>\n      </nav>\n      <form class=\"search-form\" action=\"/search/\" method=\"get\" role=\"search\">\n        <i data-lucide=\"search\" class=\"search-icon\" aria-hidden=\"true\"></i>\n        <input type=\"search\" name=\"q\" value=\"<%= typeof q !== 'undefined' ? q : '' %>\" placeholder=\"搜索 AI 资讯与工具\" aria-label=\"搜索\">\n        <button type=\"submit\" class=\"search-submit\">搜索</button>\n      </form>\n    </div>\n  </header>\n\n  <nav class=\"category-bar\" aria-label=\"全部分类\">\n    <div class=\"container category-bar-inner\">\n      <a class=\"category-all\" href=\"/\">全部</a>\n      <% categories.forEach(function(c) { %>\n        <a href=\"/category/<%= c.slug %>/\" class=\"<%= currentPath.startsWith('/category/' + c.slug) ? 'active' : '' %>\"><%= c.name %> <span><%= c.count %></span></a>\n      <% }) %>\n    </div>\n  </nav>\n\n  <%- body %>\n\n  <footer class=\"site-footer\">\n    <div class=\"container footer-grid\">\n      <div class=\"footer-col footer-about\">\n        <a class=\"brand brand--footer\" href=\"/\">\n          <span class=\"brand-mark\">AI</span>\n          <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n        </a>\n        <p><%= siteTagline %>，第一时间看懂 AI 世界正在发生什么。</p>\n        <p class=\"footer-note\">© <%= year %> <%= siteName %> · 保留所有权利</p>\n      </div>\n      <div class=\"footer-col\">\n        <h3>热门分类</h3>\n        <ul>\n          <% categories.slice(0, 8).forEach(function(c) { %>\n            <li><a href=\"/category/<%= c.slug %>/\"><%= c.name %></a></li>\n          <% }) %>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>热门标签</h3>\n        <div class=\"tag-cloud\">\n          <% tags.slice(0, 12).forEach(function(t) { %>\n            <a href=\"/tag/<%= t.slug %>/\"><%= t.name %></a>\n          <% }) %>\n        </div>\n      </div>\n      <div class=\"footer-col\">\n        <h3>内容</h3>\n        <ul>\n          <li><a href=\"/category/ai-news/\">最新资讯</a></li>\n          <li><a href=\"/category/ai-tools/\">热门工具</a></li>\n          <li><a href=\"/search/\">站内搜索</a></li>\n          <li><a href=\"/partner/\">收录与合作</a></li>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>关于</h3>\n        <ul>\n          <li><a href=\"/about/\">关于我们</a></li>\n        </ul>\n        <ul class=\"footer-mini\">\n          <li><a href=\"/privacy/\">隐私政策</a></li>\n          <li><a href=\"/terms/\">服务条款</a></li>\n        </ul>\n      </div>\n    </div>\n  </footer>\n\n  <script src=\"/vendor/lucide.min.js\"></script>\n  <script src=\"/app.js\"></script>\n</body>\n</html>\n"
+  , __lines = "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"baidu-site-verification\" content=\"codeva-kPI4fbXpAn\" />\n  <title><%= pageTitle || siteName %></title>\n  <meta name=\"description\" content=\"<%= pageDescription || siteTagline %>\">\n  <link rel=\"canonical\" href=\"<%= canonical || siteUrl %>\">\n  <meta property=\"og:site_name\" content=\"<%= siteName %>\">\n  <meta property=\"og:title\" content=\"<%= pageTitle || siteName %>\">\n  <meta property=\"og:description\" content=\"<%= pageDescription || siteTagline %>\">\n  <meta property=\"og:url\" content=\"<%= canonical || siteUrl %>\">\n  <meta property=\"og:type\" content=\"website\">\n  <meta name=\"twitter:card\" content=\"summary\">\n  <% if (jsonLd) { %><script type=\"application/ld+json\"><%- jsonLd %></script><% } %>\n   <link rel=\"stylesheet\" href=\"/styles.css?v=20260819.02\">\n  <link rel=\"alternate\" type=\"application/rss+xml\" title=\"<%= siteName %> RSS\" href=\"<%= siteUrl %>/rss.xml\">\n  <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n  <% if (adsenseClient) { %>\n  <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= adsenseClient %>\" crossorigin=\"anonymous\"></script>\n  <% } %>\n  <% if (googleAnalyticsId) { %>\n  <script async src=\"https://www.googletagmanager.com/gtag/js?id=<%= googleAnalyticsId %>\"></script>\n  <script>\n    window.dataLayer = window.dataLayer || [];\n    function gtag(){dataLayer.push(arguments);}\n    gtag('js', new Date());\n    gtag('config', '<%= googleAnalyticsId %>');\n  </script>\n  <% } %>\n</head>\n<body>\n  <header class=\"site-header\">\n    <div class=\"container header-inner\">\n      <a class=\"brand\" href=\"/\">\n        <span class=\"brand-mark\">AI</span>\n        <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n      </a>\n      <nav class=\"nav-links\" aria-label=\"主导航\">\n        <a href=\"/category/ai-tools/\" class=\"<%= currentPath.startsWith('/category/ai-tools') ? 'active' : '' %>\">AI工具</a>\n        <a href=\"/category/ai-news/\" class=\"<%= currentPath.startsWith('/category/ai-news') ? 'active' : '' %>\">AI资讯</a>\n        <div class=\"nav-dropdown\">\n          <button type=\"button\" class=\"nav-drop-trigger\" aria-haspopup=\"true\" aria-expanded=\"false\">\n            分类<i data-lucide=\"chevron-down\" class=\"nav-drop-caret\"></i>\n          </button>\n          <div class=\"nav-drop-menu\" role=\"menu\">\n            <% categories.filter(function(c) { return c.kind === 'tool' && !c.aggregate; }).forEach(function(c) { %>\n              <a href=\"/category/<%= c.slug %>/\" role=\"menuitem\" class=\"<%= currentPath.startsWith('/category/' + c.slug) ? 'active' : '' %>\">\n                <span><%= c.name %></span><em><%= c.count %></em>\n              </a>\n            <% }) %>\n          </div>\n        </div>\n        <a href=\"/partner/\" class=\"<%= currentPath.startsWith('/partner') ? 'active' : '' %>\">收录与合作</a>\n        <a href=\"/about/\" class=\"<%= currentPath.startsWith('/about') ? 'active' : '' %>\">关于我们</a>\n      </nav>\n      <form class=\"search-form\" action=\"/search/\" method=\"get\" role=\"search\">\n        <i data-lucide=\"search\" class=\"search-icon\" aria-hidden=\"true\"></i>\n        <input type=\"search\" name=\"q\" value=\"<%= typeof q !== 'undefined' ? q : '' %>\" placeholder=\"搜索 AI 资讯与工具\" aria-label=\"搜索\">\n        <button type=\"submit\" class=\"search-submit\">搜索</button>\n      </form>\n    </div>\n  </header>\n\n  <nav class=\"category-bar\" aria-label=\"全部分类\">\n    <div class=\"container category-bar-inner\">\n      <a class=\"category-all\" href=\"/\">全部</a>\n      <% categories.forEach(function(c) { %>\n        <a href=\"/category/<%= c.slug %>/\" class=\"<%= currentPath.startsWith('/category/' + c.slug) ? 'active' : '' %>\"><%= c.name %> <span><%= c.count %></span></a>\n      <% }) %>\n    </div>\n  </nav>\n\n  <%- body %>\n\n  <footer class=\"site-footer\">\n    <div class=\"container footer-grid\">\n      <div class=\"footer-col footer-about\">\n        <a class=\"brand brand--footer\" href=\"/\">\n          <span class=\"brand-mark\">AI</span>\n          <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n        </a>\n        <p><%= siteTagline %>，第一时间看懂 AI 世界正在发生什么。</p>\n        <p class=\"footer-note\">© <%= year %> <%= siteName %> · 保留所有权利</p>\n      </div>\n      <div class=\"footer-col\">\n        <h3>热门分类</h3>\n        <ul>\n          <% categories.slice(0, 8).forEach(function(c) { %>\n            <li><a href=\"/category/<%= c.slug %>/\"><%= c.name %></a></li>\n          <% }) %>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>热门标签</h3>\n        <div class=\"tag-cloud\">\n          <% tags.slice(0, 12).forEach(function(t) { %>\n            <a href=\"/tag/<%= t.slug %>/\"><%= t.name %></a>\n          <% }) %>\n        </div>\n      </div>\n      <div class=\"footer-col\">\n        <h3>内容</h3>\n        <ul>\n          <li><a href=\"/category/ai-news/\">最新资讯</a></li>\n          <li><a href=\"/category/ai-tools/\">热门工具</a></li>\n          <li><a href=\"/search/\">站内搜索</a></li>\n          <li><a href=\"/partner/\">收录与合作</a></li>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>关于</h3>\n        <ul>\n          <li><a href=\"/about/\">关于我们</a></li>\n        </ul>\n        <ul class=\"footer-mini\">\n          <li><a href=\"/privacy/\">隐私政策</a></li>\n          <li><a href=\"/terms/\">服务条款</a></li>\n        </ul>\n      </div>\n    </div>\n  </footer>\n\n  <script src=\"/vendor/lucide.min.js\"></script>\n  <script src=\"/app.js\"></script>\n</body>\n</html>\n"
   , __filename = "C:\\Users\\Laptop\\Documents\\Codex\\2026-08-16\\https-www-aihub-cn-tools-deepseek\\outputs\\ai-tides\\views\\layout.ejs";
 try {
   var __output = "";
@@ -119,33 +119,42 @@ pageTitle = __locals.pageTitle,
     ; __append("');\n  </script>\n  ")
     ; __line = 31
     ;  } 
-    ; __append("\n</head>\n<body>\n  <header class=\"site-header\">\n    <div class=\"container header-inner\">\n      <a class=\"brand\" href=\"/\">\n        <span class=\"brand-mark\">AI</span>\n        <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n      </a>\n      <nav class=\"nav-links\" aria-label=\"主导航\">\n        ")
+    ; __append("\n</head>\n<body>\n  <header class=\"site-header\">\n    <div class=\"container header-inner\">\n      <a class=\"brand\" href=\"/\">\n        <span class=\"brand-mark\">AI</span>\n        <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n      </a>\n      <nav class=\"nav-links\" aria-label=\"主导航\">\n        <a href=\"/category/ai-tools/\" class=\"")
     ; __line = 41
-    ;  categories.slice(0, 6).forEach(function(c) { 
-    ; __append("\n          <a href=\"/category/")
+    ; __append(escapeFn( currentPath.startsWith('/category/ai-tools') ? 'active' : '' ))
+    ; __append("\">AI工具</a>\n        <a href=\"/category/ai-news/\" class=\"")
     ; __line = 42
+    ; __append(escapeFn( currentPath.startsWith('/category/ai-news') ? 'active' : '' ))
+    ; __append("\">AI资讯</a>\n        <div class=\"nav-dropdown\">\n          <button type=\"button\" class=\"nav-drop-trigger\" aria-haspopup=\"true\" aria-expanded=\"false\">\n            分类<i data-lucide=\"chevron-down\" class=\"nav-drop-caret\"></i>\n          </button>\n          <div class=\"nav-drop-menu\" role=\"menu\">\n            ")
+    ; __line = 48
+    ;  categories.filter(function(c) { return c.kind === 'tool' && !c.aggregate; }).forEach(function(c) { 
+    ; __append("\n              <a href=\"/category/")
+    ; __line = 49
     ; __append(escapeFn( c.slug ))
-    ; __append("/\" class=\"")
+    ; __append("/\" role=\"menuitem\" class=\"")
     ; __append(escapeFn( currentPath.startsWith('/category/' + c.slug) ? 'active' : '' ))
-    ; __append("\">")
+    ; __append("\">\n                <span>")
+    ; __line = 50
     ; __append(escapeFn( c.name ))
-    ; __append("</a>\n        ")
-    ; __line = 43
+    ; __append("</span><em>")
+    ; __append(escapeFn( c.count ))
+    ; __append("</em>\n              </a>\n            ")
+    ; __line = 52
     ;  }) 
-    ; __append("\n        <a href=\"/partner/\" class=\"")
-    ; __line = 44
+    ; __append("\n          </div>\n        </div>\n        <a href=\"/partner/\" class=\"")
+    ; __line = 55
     ; __append(escapeFn( currentPath.startsWith('/partner') ? 'active' : '' ))
     ; __append("\">收录与合作</a>\n        <a href=\"/about/\" class=\"")
-    ; __line = 45
+    ; __line = 56
     ; __append(escapeFn( currentPath.startsWith('/about') ? 'active' : '' ))
     ; __append("\">关于我们</a>\n      </nav>\n      <form class=\"search-form\" action=\"/search/\" method=\"get\" role=\"search\">\n        <i data-lucide=\"search\" class=\"search-icon\" aria-hidden=\"true\"></i>\n        <input type=\"search\" name=\"q\" value=\"")
-    ; __line = 49
+    ; __line = 60
     ; __append(escapeFn( typeof q !== 'undefined' ? q : '' ))
     ; __append("\" placeholder=\"搜索 AI 资讯与工具\" aria-label=\"搜索\">\n        <button type=\"submit\" class=\"search-submit\">搜索</button>\n      </form>\n    </div>\n  </header>\n\n  <nav class=\"category-bar\" aria-label=\"全部分类\">\n    <div class=\"container category-bar-inner\">\n      <a class=\"category-all\" href=\"/\">全部</a>\n      ")
-    ; __line = 58
+    ; __line = 69
     ;  categories.forEach(function(c) { 
     ; __append("\n        <a href=\"/category/")
-    ; __line = 59
+    ; __line = 70
     ; __append(escapeFn( c.slug ))
     ; __append("/\" class=\"")
     ; __append(escapeFn( currentPath.startsWith('/category/' + c.slug) ? 'active' : '' ))
@@ -154,43 +163,43 @@ pageTitle = __locals.pageTitle,
     ; __append(" <span>")
     ; __append(escapeFn( c.count ))
     ; __append("</span></a>\n      ")
-    ; __line = 60
+    ; __line = 71
     ;  }) 
     ; __append("\n    </div>\n  </nav>\n\n  ")
-    ; __line = 64
+    ; __line = 75
     ; __append( body )
     ; __append("\n\n  <footer class=\"site-footer\">\n    <div class=\"container footer-grid\">\n      <div class=\"footer-col footer-about\">\n        <a class=\"brand brand--footer\" href=\"/\">\n          <span class=\"brand-mark\">AI</span>\n          <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n        </a>\n        <p>")
-    ; __line = 73
+    ; __line = 84
     ; __append(escapeFn( siteTagline ))
     ; __append("，第一时间看懂 AI 世界正在发生什么。</p>\n        <p class=\"footer-note\">© ")
-    ; __line = 74
+    ; __line = 85
     ; __append(escapeFn( year ))
     ; __append(" ")
     ; __append(escapeFn( siteName ))
     ; __append(" · 保留所有权利</p>\n      </div>\n      <div class=\"footer-col\">\n        <h3>热门分类</h3>\n        <ul>\n          ")
-    ; __line = 79
+    ; __line = 90
     ;  categories.slice(0, 8).forEach(function(c) { 
     ; __append("\n            <li><a href=\"/category/")
-    ; __line = 80
+    ; __line = 91
     ; __append(escapeFn( c.slug ))
     ; __append("/\">")
     ; __append(escapeFn( c.name ))
     ; __append("</a></li>\n          ")
-    ; __line = 81
+    ; __line = 92
     ;  }) 
     ; __append("\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>热门标签</h3>\n        <div class=\"tag-cloud\">\n          ")
-    ; __line = 87
+    ; __line = 98
     ;  tags.slice(0, 12).forEach(function(t) { 
     ; __append("\n            <a href=\"/tag/")
-    ; __line = 88
+    ; __line = 99
     ; __append(escapeFn( t.slug ))
     ; __append("/\">")
     ; __append(escapeFn( t.name ))
     ; __append("</a>\n          ")
-    ; __line = 89
+    ; __line = 100
     ;  }) 
     ; __append("\n        </div>\n      </div>\n      <div class=\"footer-col\">\n        <h3>内容</h3>\n        <ul>\n          <li><a href=\"/category/ai-news/\">最新资讯</a></li>\n          <li><a href=\"/category/ai-tools/\">热门工具</a></li>\n          <li><a href=\"/search/\">站内搜索</a></li>\n          <li><a href=\"/partner/\">收录与合作</a></li>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>关于</h3>\n        <ul>\n          <li><a href=\"/about/\">关于我们</a></li>\n        </ul>\n        <ul class=\"footer-mini\">\n          <li><a href=\"/privacy/\">隐私政策</a></li>\n          <li><a href=\"/terms/\">服务条款</a></li>\n        </ul>\n      </div>\n    </div>\n  </footer>\n\n  <script src=\"/vendor/lucide.min.js\"></script>\n  <script src=\"/app.js\"></script>\n</body>\n</html>\n")
-    ; __line = 118
+    ; __line = 129
   return __output;
 } catch (e) {
   rethrow(e, __lines, __filename, __line, escapeFn);

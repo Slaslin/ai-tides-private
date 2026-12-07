@@ -5,3 +5,6 @@ work/
 tmp/
 dist/
 ai-tides-private/
+
+data/*.bak*
+.wrangler/
