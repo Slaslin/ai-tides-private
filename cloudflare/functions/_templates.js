@@ -246,7 +246,7 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<main class=\"home-page\">\n  <section class=\"hero\">\n    <div class=\"container hero-inner\">\n      <div class=\"hero-copy\">\n        <p class=\"eyebrow\">AI 资讯 · 实时热点</p>\n        <h1><%= siteTagline %></h1>\n        <p class=\"hero-lead\">第一时间追踪 AI 热点：模型发布、Agent 生态与热门工具；过滤噪音，只看真正重要的变化。</p>\n      </div>\n      <div class=\"hero-stats\" aria-label=\"关注本站的理由\">\n        <div class=\"stat\">\n          <i data-lucide=\"zap\" class=\"stat-icon\"></i>\n          <strong>热点速递</strong>\n          <span>模型发布与行业动态持续更新</span>\n        </div>\n        <div class=\"stat\">\n          <i data-lucide=\"sparkles\" class=\"stat-icon\"></i>\n          <strong>精选优先</strong>\n          <span>过滤噪音，只留值得关注的变化</span>\n        </div>\n        <div class=\"stat\">\n          <i data-lucide=\"compass\" class=\"stat-icon\"></i>\n          <strong>上手可用</strong>\n          <span>工具附官网与真实使用路径</span>\n        </div>\n      </div>\n    </div>\n  </section>\n\n  <div class=\"container home-layout\">\n    <section class=\"main-col\">\n      <div class=\"section-head\">\n        <div>\n          <h2>最新 AI 资讯</h2>\n          <p>模型发布、Agent 生态与行业动态</p>\n        </div>\n        <a class=\"text-link\" href=\"/category/ai-news/\">更多资讯 <i data-lucide=\"arrow-right\"></i></a>\n      </div>\n\n      <% if (newsPosts.length) { %>\n        <div class=\"post-grid\">\n          <% newsPosts.forEach(function(p) { %>\n            <%- include('partials/card', { post: p }) %>\n          <% }) %>\n        </div>\n      <% } else { %>\n        <div class=\"empty-state\"><p>资讯正在路上，稍后再来看看。</p></div>\n      <% } %>\n\n      <div class=\"section-head section-head--spaced\">\n        <div>\n          <h2>最新 AI 工具</h2>\n          <p>热门工具收录与更新</p>\n        </div>\n        <a class=\"text-link\" href=\"/category/ai-tools/\">更多工具 <i data-lucide=\"arrow-right\"></i></a>\n      </div>\n\n      <% if (featuredTools.length) { %>\n        <div class=\"featured-row\">\n          <% featuredTools.forEach(function(p) { %>\n            <a class=\"featured-item\" href=\"/tool/<%= p.slug %>/\">\n              <span class=\"featured-label\"><i data-lucide=\"flame\"></i> 精选工具</span>\n              <strong><%= p.title.split(' - ')[0] %></strong>\n              <span><%= p.summary %></span>\n            </a>\n          <% }) %>\n        </div>\n      <% } %>\n\n      <% if (toolPosts.length) { %>\n        <div class=\"post-grid\">\n          <% toolPosts.forEach(function(p) { %>\n            <%- include('partials/card', { post: p }) %>\n          <% }) %>\n        </div>\n      <% } else { %>\n        <div class=\"empty-state\"><p>工具库正在扩充中，稍后再来看看。</p></div>\n      <% } %>\n    </section>\n\n    <aside class=\"sidebar\">\n      <%- include('partials/ad', { slot: 'sidebar-top' }) %>\n\n      <section class=\"side-card\">\n        <h2><i data-lucide=\"flame\"></i> 热门工具榜</h2>\n        <ol class=\"rank-list\">\n          <% hotTools.forEach(function(p, i) { %>\n            <li>\n              <span class=\"rank-no\"><%= i + 1 %></span>\n              <a href=\"/tool/<%= p.slug %>/\">\n                <strong><%= p.title.split(' - ')[0] %></strong>\n                <span><%= p.categoryName %></span>\n              </a>\n            </li>\n          <% }) %>\n          <% if (!hotTools.length) { %><p class=\"muted\">暂无热门工具。</p><% } %>\n        </ol>\n      </section>\n\n      <section class=\"side-card\">\n        <h2><i data-lucide=\"folder\"></i> 热门分类</h2>\n        <div class=\"category-list\">\n          <% categories.slice(0, 10).forEach(function(c) { %>\n            <a href=\"/category/<%= c.slug %>/\">\n              <span><%= c.name %></span>\n              <span class=\"count\"><%= c.count %></span>\n            </a>\n          <% }) %>\n        </div>\n      </section>\n\n      <section class=\"side-card\">\n        <h2><i data-lucide=\"tag\"></i> 热门标签</h2>\n        <div class=\"tag-cloud\">\n          <% tags.slice(0, 16).forEach(function(t) { %>\n            <a href=\"/tag/<%= t.slug %>/\"><%= t.name %></a>\n          <% }) %>\n        </div>\n      </section>\n\n      <%- include('partials/ad', { slot: 'sidebar-bottom' }) %>\n    </aside>\n  </div>\n</main>\n"
+  , __lines = "<main class=\"home-page\">\n  <section class=\"hero\">\n    <div class=\"container hero-inner\">\n      <div class=\"hero-copy\">\n        <p class=\"eyebrow\">AI 资讯 · 实时热点</p>\n        <h1><%= siteTagline %></h1>\n        <p class=\"hero-lead\">第一时间追踪 AI 热点：模型发布、Agent 生态与热门工具；过滤噪音，只看真正重要的变化。</p>\n      </div>\n      <div class=\"hero-stats\" aria-label=\"关注本站的理由\">\n        <div class=\"stat\">\n          <i data-lucide=\"zap\" class=\"stat-icon\"></i>\n          <strong>热点速递</strong>\n          <span>模型发布与行业动态持续更新</span>\n        </div>\n        <div class=\"stat\">\n          <i data-lucide=\"sparkles\" class=\"stat-icon\"></i>\n          <strong>精选优先</strong>\n          <span>过滤噪音，只留值得关注的变化</span>\n        </div>\n        <div class=\"stat\">\n          <i data-lucide=\"compass\" class=\"stat-icon\"></i>\n          <strong>上手可用</strong>\n          <span>工具附官网与真实使用路径</span>\n        </div>\n      </div>\n    </div>\n  </section>\n\n  <div class=\"container home-layout\">\n    <section class=\"main-col\">\n      <div class=\"section-head\">\n        <div>\n          <h2>最新 AI 资讯</h2>\n          <p>模型发布、Agent 生态与行业动态</p>\n        </div>\n        <a class=\"text-link\" href=\"/category/ai-news/\">更多资讯 <i data-lucide=\"arrow-right\"></i></a>\n      </div>\n\n      <% if (newsPosts.length) { %>\n        <div class=\"post-grid\">\n          <% newsPosts.forEach(function(p) { %>\n            <%- include('partials/card', { post: p }) %>\n          <% }) %>\n        </div>\n      <% } else { %>\n        <div class=\"empty-state\"><p>资讯正在路上，稍后再来看看。</p></div>\n      <% } %>\n\n      <div class=\"section-head section-head--spaced\">\n        <div>\n          <h2>最新 AI 工具</h2>\n          <p>热门工具收录与更新</p>\n        </div>\n        <a class=\"text-link\" href=\"/category/ai-tools/\">更多工具 <i data-lucide=\"arrow-right\"></i></a>\n      </div>\n\n      <% if (featuredTools.length) { %>\n        <div class=\"featured-row\">\n          <% featuredTools.forEach(function(p) { %>\n            <a class=\"featured-item\" href=\"/tool/<%= p.slug %>/\">\n              <span class=\"featured-label\"><i data-lucide=\"flame\"></i> 精选工具</span>\n              <strong><%= p.title.split(' - ')[0] %></strong>\n              <span><%= p.summary %></span>\n            </a>\n          <% }) %>\n        </div>\n      <% } %>\n\n      <% if (toolPosts.length) { %>\n        <div class=\"post-grid\">\n          <% toolPosts.forEach(function(p) { %>\n            <%- include('partials/card', { post: p }) %>\n          <% }) %>\n        </div>\n      <% } else { %>\n        <div class=\"empty-state\"><p>工具库正在扩充中，稍后再来看看。</p></div>\n      <% } %>\n    </section>\n\n    <aside class=\"sidebar\">\n      <%- include('partials/ad', { slot: 'sidebar-top' }) %>\n\n      <section class=\"side-card\">\n        <h2><i data-lucide=\"flame\"></i> 热门工具榜</h2>\n        <ol class=\"rank-list\">\n          <% hotTools.forEach(function(p, i) { %>\n            <li>\n              <span class=\"rank-no\"><%= i + 1 %></span>\n              <a href=\"/tool/<%= p.slug %>/\">\n                <strong><%= p.title.split(' - ')[0] %></strong>\n                <span><%= p.categoryName %></span>\n              </a>\n            </li>\n          <% }) %>\n          <% if (!hotTools.length) { %><p class=\"muted\">暂无热门工具。</p><% } %>\n        </ol>\n      </section>\n\n      <section class=\"side-card\">\n        <h2><i data-lucide=\"tag\"></i> 热门标签</h2>\n        <div class=\"tag-cloud\">\n          <% tags.slice(0, 16).forEach(function(t) { %>\n            <a href=\"/tag/<%= t.slug %>/\"><%= t.name %></a>\n          <% }) %>\n        </div>\n      </section>\n\n      <%- include('partials/ad', { slot: 'sidebar-bottom' }) %>\n    </aside>\n  </div>\n</main>\n"
   , __filename = "C:\\Users\\Laptop\\Documents\\Codex\\2026-08-16\\https-www-aihub-cn-tools-deepseek\\outputs\\ai-tides\\views\\home.ejs";
 try {
   var __output = "";
@@ -350,37 +350,22 @@ siteTagline = __locals.siteTagline,
     ;  if (!hotTools.length) { 
     ; __append("<p class=\"muted\">暂无热门工具。</p>")
     ;  } 
-    ; __append("\n        </ol>\n      </section>\n\n      <section class=\"side-card\">\n        <h2><i data-lucide=\"folder\"></i> 热门分类</h2>\n        <div class=\"category-list\">\n          ")
+    ; __append("\n        </ol>\n      </section>\n\n      <section class=\"side-card\">\n        <h2><i data-lucide=\"tag\"></i> 热门标签</h2>\n        <div class=\"tag-cloud\">\n          ")
     ; __line = 102
-    ;  categories.slice(0, 10).forEach(function(c) { 
-    ; __append("\n            <a href=\"/category/")
-    ; __line = 103
-    ; __append(escapeFn( c.slug ))
-    ; __append("/\">\n              <span>")
-    ; __line = 104
-    ; __append(escapeFn( c.name ))
-    ; __append("</span>\n              <span class=\"count\">")
-    ; __line = 105
-    ; __append(escapeFn( c.count ))
-    ; __append("</span>\n            </a>\n          ")
-    ; __line = 107
-    ;  }) 
-    ; __append("\n        </div>\n      </section>\n\n      <section class=\"side-card\">\n        <h2><i data-lucide=\"tag\"></i> 热门标签</h2>\n        <div class=\"tag-cloud\">\n          ")
-    ; __line = 114
     ;  tags.slice(0, 16).forEach(function(t) { 
     ; __append("\n            <a href=\"/tag/")
-    ; __line = 115
+    ; __line = 103
     ; __append(escapeFn( t.slug ))
     ; __append("/\">")
     ; __append(escapeFn( t.name ))
     ; __append("</a>\n          ")
-    ; __line = 116
+    ; __line = 104
     ;  }) 
     ; __append("\n        </div>\n      </section>\n\n      ")
-    ; __line = 120
+    ; __line = 108
     ; __append( include('partials/ad', { slot: 'sidebar-bottom' }) )
     ; __append("\n    </aside>\n  </div>\n</main>\n")
-    ; __line = 124
+    ; __line = 112
   return __output;
 } catch (e) {
   rethrow(e, __lines, __filename, __line, escapeFn);
