@@ -40,18 +40,6 @@
       <nav class="nav-links" aria-label="主导航">
         <a href="/category/ai-tools/" class="<%= currentPath.startsWith('/category/ai-tools') ? 'active' : '' %>">AI工具</a>
         <a href="/category/ai-news/" class="<%= currentPath.startsWith('/category/ai-news') ? 'active' : '' %>">AI资讯</a>
-        <div class="nav-dropdown">
-          <button type="button" class="nav-drop-trigger" aria-haspopup="true" aria-expanded="false">
-            分类<i data-lucide="chevron-down" class="nav-drop-caret"></i>
-          </button>
-          <div class="nav-drop-menu" role="menu">
-            <% categories.filter(function(c) { return c.kind === 'tool' && !c.aggregate; }).forEach(function(c) { %>
-              <a href="/category/<%= c.slug %>/" role="menuitem" class="<%= currentPath.startsWith('/category/' + c.slug) ? 'active' : '' %>">
-                <span><%= c.name %></span><em><%= c.count %></em>
-              </a>
-            <% }) %>
-          </div>
-        </div>
         <a href="/partner/" class="<%= currentPath.startsWith('/partner') ? 'active' : '' %>">收录与合作</a>
         <a href="/about/" class="<%= currentPath.startsWith('/about') ? 'active' : '' %>">关于我们</a>
       </nav>
@@ -63,16 +51,31 @@
     </div>
   </header>
 
-  <nav class="category-bar" aria-label="全部分类">
-    <div class="container category-bar-inner">
-      <a class="category-all" href="/">全部</a>
-      <% categories.forEach(function(c) { %>
-        <a href="/category/<%= c.slug %>/" class="<%= currentPath.startsWith('/category/' + c.slug) ? 'active' : '' %>"><%= c.name %> <span><%= c.count %></span></a>
-      <% }) %>
-    </div>
-  </nav>
+  <div class="app-shell" id="appShell">
+    <aside class="cat-sidebar" id="catSidebar" aria-label="分类导航">
+      <div class="cat-sidebar-head">
+        <span class="cat-sidebar-title">分类</span>
+        <button class="cat-collapse" type="button" id="catCollapse" aria-expanded="true" aria-controls="catNav" title="收起 / 展开分类">
+          <i data-lucide="chevrons-left"></i>
+        </button>
+      </div>
+      <nav class="cat-nav" id="catNav">
+        <a href="/" class="cat-item cat-item--home<%= currentPath === '/' ? ' active' : '' %>"><i data-lucide="home"></i><span>首页</span></a>
+        <a href="/category/ai-tools/" class="cat-item<%= currentPath.startsWith('/category/ai-tools') ? ' active' : '' %>"><i data-lucide="layout-grid"></i><span>AI工具</span></a>
+        <a href="/category/ai-news/" class="cat-item<%= currentPath.startsWith('/category/ai-news') ? ' active' : '' %>"><i data-lucide="newspaper"></i><span>AI资讯</span></a>
+        <p class="cat-group-label">工具细分</p>
+        <% categories.filter(function(c) { return c.kind === 'tool' && !c.aggregate; }).forEach(function(c) { %>
+          <a href="/category/<%= c.slug %>/" class="cat-item<%= currentPath.startsWith('/category/' + c.slug) ? ' active' : '' %>" title="<%= c.name %>">
+            <i data-lucide="circle-dot"></i><span><%= c.name %></span>
+          </a>
+        <% }) %>
+      </nav>
+    </aside>
 
-  <%- body %>
+    <div class="app-main">
+      <%- body %>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-grid">

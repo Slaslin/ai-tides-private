@@ -30,17 +30,6 @@
       <aside class="sidebar">
         <%- include('partials/ad', { slot: 'list-side-top' }) %>
         <section class="side-card">
-          <h2><i data-lucide="folder"></i> 全部分类</h2>
-          <div class="category-list">
-            <% categories.forEach(function(c) { %>
-              <a href="/category/<%= c.slug %>/">
-                <span><%= c.name %></span>
-                <span class="count"><%= c.count %></span>
-              </a>
-            <% }) %>
-          </div>
-        </section>
-        <section class="side-card">
           <h2><i data-lucide="tag"></i> 热门标签</h2>
           <div class="tag-cloud">
             <% tags.slice(0, 16).forEach(function(t) { %>

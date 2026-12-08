@@ -525,7 +525,8 @@ async function renderCategory(env, request, config, posts, slug) {
 
 async function renderTool(env, request, config, posts, slug) {
   const post = postsLib.bySlug(posts, slug);
-  if (!post) return render404(env, request, config, postsLib.getPublished(posts));
+  // 非 published（draft / scheduled 未到期）一律不出现在公开页面，避免下架内容仍可直达。
+  if (!post || post.status !== 'published') return render404(env, request, config, postsLib.getPublished(posts));
   const published = postsLib.getPublished(posts);
   const related = postsLib.relatedPosts(posts, post);
   const { prev, next } = postsLib.neighbors(posts, post);

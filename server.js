@@ -159,7 +159,7 @@ app.get('/', async (req, res, next) => {
 app.get('/tool/:slug', async (req, res, next) => {
   try {
     const post = store.bySlug(posts, req.params.slug);
-    if (!post) return res.status(404).render('layout', { ...commonLocals(req), body: '<main class="page-404"><h1>未找到该内容</h1><p>可能已经被删除或还没有收录。</p></main>' });
+    if (!post || post.status !== 'published') return res.status(404).render('layout', { ...commonLocals(req), body: '<main class="page-404"><h1>未找到该内容</h1><p>可能已经被删除或还没有收录。</p></main>' });
     const published = store.getPublished(posts);
     const related = store.relatedPosts(posts, post);
     const { prev, next: nextPost } = store.neighbors(posts, post);
