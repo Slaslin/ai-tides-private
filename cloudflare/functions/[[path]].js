@@ -145,8 +145,52 @@ const INFO_PAGES = {
   },
 };
 
+// ── 边缘缓存 ──
+// 每次页面请求都会 listPosts() 全表读取（1827 行），免费额度 500 万 rows_read/天
+// 只够约 2700 次请求。公开页面走 Cache API 后，命中缓存完全不碰 D1。
+const CACHE_TTL_HTML = 900; // 15 分钟：D1 免费额度按 rows_read 计，每次回源要全表读 1827 行
+const CACHE_TTL_TEXT = 3600; // 60 分钟：sitemap / rss / search-index
+const CACHEABLE_TEXT_PATH = /^\/(sitemap\.xml|rss\.xml|search-index\.json|robots\.txt|ads\.txt)$/;
+
+function shouldEdgeCache(request, url) {
+  if (request.method !== 'GET') return false;
+  const p = url.pathname;
+  if (p.startsWith('/admin') || p.startsWith('/api/')) return false;
+  // 带登录态或鉴权的请求不缓存，避免把后台/带身份内容发出去
+  if (request.headers.get('cookie')) return false;
+  if (request.headers.get('authorization')) return false;
+  return true;
+}
+
+async function respondWithEdgeCache(context, cache, cacheKey, res) {
+  const ttl = CACHEABLE_TEXT_PATH.test(new URL(cacheKey.url).pathname) ? CACHE_TTL_TEXT : CACHE_TTL_HTML;
+  const headers = new Headers(res.headers);
+  headers.set('cache-control', `public, max-age=${ttl}`);
+  headers.set('x-edge-cache', 'MISS');
+  const body = await res.arrayBuffer();
+  const out = new Response(body, { status: res.status, headers });
+  const toStore = new Response(body, { status: 200, headers: new Headers(headers) });
+  context.waitUntil(cache.put(cacheKey, toStore).catch(() => {}));
+  return out;
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
+  const url = new URL(request.url);
+  const cache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
+  const cacheKey = cache && shouldEdgeCache(request, url) ? new Request(url.toString(), { method: 'GET' }) : null;
+  if (cacheKey) {
+    try {
+      const hit = await cache.match(cacheKey);
+      if (hit) {
+        const h = new Headers(hit.headers);
+        h.set('x-edge-cache', 'HIT');
+        return new Response(hit.body, { status: hit.status, headers: h });
+      }
+    } catch (e) {
+      // 缓存层异常不应影响正常渲染
+    }
+  }
   try {
     const database = env.DB;
     if (!database) {
@@ -158,7 +202,11 @@ export async function onRequest(context) {
     await db.ensureSchema(database);
     await db.publishDue(database);
     await db.seedIfNeeded(database, seedPosts);
-    return await route(context, database);
+    const res = await route(context, database);
+    if (cacheKey && res && res.status === 200) {
+      return await respondWithEdgeCache(context, cache, cacheKey, res);
+    }
+    return res;
   } catch (err) {
     console.error('ai-tides function error:', err);
     let pathname = '/';
