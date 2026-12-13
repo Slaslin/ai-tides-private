@@ -280,7 +280,17 @@ function parseJson(value, fallback) {
   }
 }
 
+const TOP_TOOL_SLUGS = [
+  'chatgpt', 'claude', 'deepseek', 'doubao', 'kimi', 'tongyi-qianwen',
+  'gemini-3-7-flash', 'deepseek-harness', 'manus', 'cursor', 'siliconflow',
+  'opencode', 'midjourney', 'runwayml', 'suno', 'perplexity', 'github-2',
+  'huggingface-2', 'dify', 'n8n',
+];
+
 function toolSort(a, b) {
+  const aTop = TOP_TOOL_SLUGS.indexOf(a.slug);
+  const bTop = TOP_TOOL_SLUGS.indexOf(b.slug);
+  if (aTop !== bTop) return (aTop < 0 ? 999 : aTop) - (bTop < 0 ? 999 : bTop);
   if (Number(a.featured) !== Number(b.featured)) return Number(b.featured) - Number(a.featured);
   if ((b.hotScore || 0) !== (a.hotScore || 0)) return (b.hotScore || 0) - (a.hotScore || 0);
   const aRef = a.recommendUrl ? 1 : 0;
