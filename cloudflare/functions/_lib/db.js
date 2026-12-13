@@ -29,6 +29,8 @@ const SCHEMA = [
     updated_at TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS idx_posts_status ON posts(status, published_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_posts_kind_status ON posts(kind, status, published_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_posts_category_status ON posts(category, status, published_at)`,
   `CREATE TABLE IF NOT EXISTS meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -83,11 +85,28 @@ const SCHEMA = [
     pageviews INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (post_slug, visit_date)
   )`,
+  `CREATE INDEX IF NOT EXISTS idx_traffic_visits_date ON traffic_visits(visit_date)`,
+  `CREATE INDEX IF NOT EXISTS idx_traffic_post_views_date ON traffic_post_views(visit_date)`,
 ];
 
+const POSTS_CACHE_MS = 60 * 1000;
+let postsCache = { at: 0, value: null };
+let schemaPromise = null;
+let seedChecked = false;
+
 async function ensureSchema(db) {
-  await db.batch(SCHEMA.map((sql) => db.prepare(sql)));
-  await ensurePartnerStatusColumn(db);
+  if (!schemaPromise) {
+    schemaPromise = (async () => {
+      await db.batch(SCHEMA.map((sql) => db.prepare(sql)));
+      await ensurePartnerStatusColumn(db);
+    })();
+  }
+  try {
+    await schemaPromise;
+  } catch (err) {
+    schemaPromise = null;
+    throw err;
+  }
 }
 
 async function ensurePartnerStatusColumn(db) {
@@ -160,8 +179,17 @@ function rowToPost(row) {
 }
 
 async function listPosts(db) {
+  if (postsCache.value && Date.now() - postsCache.at < POSTS_CACHE_MS) {
+    return postsCache.value;
+  }
   const { results } = await db.prepare('SELECT * FROM posts').all();
-  return (results || []).map(rowToPost);
+  const posts = (results || []).map(rowToPost);
+  postsCache = { at: Date.now(), value: posts };
+  return posts;
+}
+
+function invalidatePostsCache() {
+  postsCache = { at: 0, value: null };
 }
 
 async function getPost(db, slug) {
@@ -241,12 +269,15 @@ async function upsertPost(db, input, now = new Date().toISOString()) {
     published_at = excluded.published_at,
     updated_at = excluded.updated_at`;
   await db.prepare(sql).bind(...row).run();
+  invalidatePostsCache();
   return post;
 }
 
 async function deletePost(db, slug) {
   const result = await db.prepare('DELETE FROM posts WHERE slug = ?').bind(String(slug)).run();
-  return Boolean(result.meta && result.meta.changes);
+  const changed = Boolean(result.meta && result.meta.changes);
+  if (changed) invalidatePostsCache();
+  return changed;
 }
 
 async function publishDue(db, now = new Date().toISOString()) {
@@ -260,6 +291,7 @@ async function publishDue(db, now = new Date().toISOString()) {
     .prepare("UPDATE posts SET status = 'published', updated_at = ? WHERE status = 'scheduled' AND published_at <= ?")
     .bind(now, now)
     .run();
+  invalidatePostsCache();
   for (const item of items) {
     await addWorkerLog(db, 'published', `定时发布完成：${item.title}`, now);
   }
@@ -267,8 +299,12 @@ async function publishDue(db, now = new Date().toISOString()) {
 }
 
 async function seedIfNeeded(db, seedPosts, now = new Date().toISOString()) {
+  if (seedChecked) return false;
   const seeded = await getMeta(db, 'seeded');
-  if (seeded) return false;
+  if (seeded) {
+    seedChecked = true;
+    return false;
+  }
   const count = await countPosts(db);
   if (count === 0 && Array.isArray(seedPosts) && seedPosts.length) {
     for (const item of seedPosts) {
@@ -276,6 +312,8 @@ async function seedIfNeeded(db, seedPosts, now = new Date().toISOString()) {
     }
   }
   await setMeta(db, 'seeded', '1');
+  seedChecked = true;
+  invalidatePostsCache();
   return true;
 }
 

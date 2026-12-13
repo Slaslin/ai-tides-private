@@ -281,11 +281,11 @@ function parseJson(value, fallback) {
 }
 
 function toolSort(a, b) {
+  if (Number(a.featured) !== Number(b.featured)) return Number(b.featured) - Number(a.featured);
+  if ((b.hotScore || 0) !== (a.hotScore || 0)) return (b.hotScore || 0) - (a.hotScore || 0);
   const aRef = a.recommendUrl ? 1 : 0;
   const bRef = b.recommendUrl ? 1 : 0;
   if (aRef !== bRef) return bRef - aRef;
-  if (Number(a.featured) !== Number(b.featured)) return Number(b.featured) - Number(a.featured);
-  if ((b.hotScore || 0) !== (a.hotScore || 0)) return (b.hotScore || 0) - (a.hotScore || 0);
   return new Date(b.publishedAt) - new Date(a.publishedAt);
 }
 
