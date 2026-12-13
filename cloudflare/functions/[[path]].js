@@ -467,11 +467,28 @@ function databaseFromEnv(env) {
   return env && env.DB ? env.DB : null;
 }
 
-function renderPage(env, request, config, locals, status = 200) {
+async function renderPage(env, request, config, locals, status = 200) {
+  const edgeCache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
+  const cacheable =
+    edgeCache &&
+    status === 200 &&
+    request.method === 'GET' &&
+    !request.headers.get('cookie');
+  const cacheKey = cacheable ? new Request(request.url, { method: 'GET' }) : null;
+
+  if (cacheable) {
+    const hit = await edgeCache.match(cacheKey);
+    if (hit) return hit;
+  }
+
   const view = locals.view || 'home';
   const body = views.renderTemplate(view, locals);
   const html = views.renderTemplate('layout', { ...locals, body });
-  return utils.html(html, status, { 'cache-control': 'public, max-age=60' });
+  const response = utils.html(html, status, { 'cache-control': 'public, max-age=60' });
+  if (cacheable) {
+    await edgeCache.put(cacheKey, response.clone());
+  }
+  return response;
 }
 
 async function renderHome(env, request, config, published) {
