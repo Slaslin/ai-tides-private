@@ -89,7 +89,7 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS idx_traffic_post_views_date ON traffic_post_views(visit_date)`,
 ];
 
-const POSTS_CACHE_MS = 60 * 1000;
+const POSTS_CACHE_MS = 5 * 60 * 1000;
 let postsCache = { at: 0, value: null };
 let schemaPromise = null;
 let seedChecked = false;
