@@ -40,4 +40,30 @@
       }
     });
   });
+
+  // 真实浏览器访问信标：绕过边缘缓存，过滤非 JS 爬虫与 webdriver 自动化脚本
+  (function trackRealPageView() {
+    try {
+      if (navigator.webdriver) return;
+      if (document.visibilityState === 'prerender') return;
+      var path = window.location.pathname || '/';
+      if (path.indexOf('/admin') === 0 || path.indexOf('/api/') === 0) return;
+      var payload = JSON.stringify({ path: path });
+      var send = function () {
+        if (document.visibilityState === 'hidden') return;
+        if (navigator.sendBeacon) {
+          var blob = new Blob([payload], { type: 'application/json' });
+          navigator.sendBeacon('/api/pv', blob);
+        } else if (window.fetch) {
+          fetch('/api/pv', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+            keepalive: true,
+          }).catch(function () {});
+        }
+      };
+      setTimeout(send, 800);
+    } catch (e) {}
+  })();
 })();

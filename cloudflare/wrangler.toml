@@ -10,7 +10,7 @@ SITE_TAGLINE = "实时追踪 AI 热点，不错过每一个值得关注的新变
 SITE_URL = "https://ai-blog.cloud"
 # 广告相关配置通过 Cloudflare Pages 加密变量（secret）注入，见 README-cloudflare.md
 ADSENSE_SLOTS = "{}"
-CONTACT_EMAIL = "1534838732@qq.com"
+CONTACT_EMAIL = "fulin.tian@icloud.com"
 # Google Analytics 4 衡量 ID（公开值，可随环境覆盖）
 GOOGLE_ANALYTICS_ID = "G-WXMJ6STTQV"
 

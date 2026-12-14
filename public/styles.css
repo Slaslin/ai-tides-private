@@ -2375,3 +2375,122 @@ body.sidebar-collapsed .cat-collapse svg { transform: rotate(180deg); }
   .cat-group-label { display: none; }
   .cat-item--home { margin-bottom: 0; }
 }
+
+/* 分页导航 */
+.pagination {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line, #e6e8ec);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.pagination-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line, #e6e8ec);
+  background: #fff;
+  color: var(--ink, #1d2939);
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.page-btn:hover:not(.is-disabled):not(.is-current) {
+  border-color: var(--accent, #e5484d);
+  color: var(--accent, #e5484d);
+}
+.page-btn.is-current {
+  background: var(--accent, #e5484d);
+  border-color: var(--accent, #e5484d);
+  color: #fff;
+  font-weight: 600;
+}
+.page-btn.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.page-ellipsis {
+  padding: 0 4px;
+  color: var(--ink-faint, #98a2b3);
+}
+.pagination-meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-faint, #667085);
+}
+
+/* 作者简介卡片 */
+.author-card {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1px solid var(--line, #e6e8ec);
+  border-radius: 14px;
+  background: #fafbfc;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.author-avatar {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent, #e5484d);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.04em;
+}
+.author-body { flex: 1 1 auto; min-width: 0; }
+.author-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.author-head strong { font-size: 15px; color: var(--ink, #101828); }
+.author-role {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff1f0;
+  color: var(--accent, #e5484d);
+  font-weight: 500;
+}
+.author-bio {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-soft, #475467);
+}
+.author-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-faint, #98a2b3);
+}
+.author-links a { color: var(--accent, #e5484d); text-decoration: none; }
+.author-links a:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .author-card { padding: 14px; gap: 12px; }
+  .author-avatar { flex-basis: 40px; width: 40px; height: 40px; font-size: 14px; }
+}

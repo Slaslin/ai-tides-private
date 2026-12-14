@@ -44,7 +44,7 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"baidu-site-verification\" content=\"codeva-kPI4fbXpAn\" />\n  <title><%= pageTitle || siteName %></title>\n  <meta name=\"description\" content=\"<%= pageDescription || siteTagline %>\">\n  <link rel=\"canonical\" href=\"<%= canonical || siteUrl %>\">\n  <meta property=\"og:site_name\" content=\"<%= siteName %>\">\n  <meta property=\"og:title\" content=\"<%= pageTitle || siteName %>\">\n  <meta property=\"og:description\" content=\"<%= pageDescription || siteTagline %>\">\n  <meta property=\"og:url\" content=\"<%= canonical || siteUrl %>\">\n  <meta property=\"og:type\" content=\"website\">\n  <meta name=\"twitter:card\" content=\"summary\">\n  <% if (jsonLd) { %><script type=\"application/ld+json\"><%- jsonLd %></script><% } %>\n   <link rel=\"stylesheet\" href=\"/styles.css?v=20260819.02\">\n  <link rel=\"alternate\" type=\"application/rss+xml\" title=\"<%= siteName %> RSS\" href=\"<%= siteUrl %>/rss.xml\">\n  <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n  <% if (adsenseClient) { %>\n  <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= adsenseClient %>\" crossorigin=\"anonymous\"></script>\n  <% } %>\n  <% if (googleAnalyticsId) { %>\n  <script async src=\"https://www.googletagmanager.com/gtag/js?id=<%= googleAnalyticsId %>\"></script>\n  <script>\n    window.dataLayer = window.dataLayer || [];\n    function gtag(){dataLayer.push(arguments);}\n    gtag('js', new Date());\n    gtag('config', '<%= googleAnalyticsId %>');\n  </script>\n  <% } %>\n</head>\n<body>\n  <header class=\"site-header\">\n    <div class=\"container header-inner\">\n      <a class=\"brand\" href=\"/\">\n        <span class=\"brand-mark\">AI</span>\n        <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n      </a>\n      <nav class=\"nav-links\" aria-label=\"主导航\">\n        <a href=\"/category/ai-tools/\" class=\"<%= currentPath.startsWith('/category/ai-tools') ? 'active' : '' %>\">AI工具</a>\n        <a href=\"/category/ai-news/\" class=\"<%= currentPath.startsWith('/category/ai-news') ? 'active' : '' %>\">AI资讯</a>\n        <a href=\"/partner/\" class=\"<%= currentPath.startsWith('/partner') ? 'active' : '' %>\">收录与合作</a>\n        <a href=\"/about/\" class=\"<%= currentPath.startsWith('/about') ? 'active' : '' %>\">关于我们</a>\n      </nav>\n      <form class=\"search-form\" action=\"/search/\" method=\"get\" role=\"search\">\n        <i data-lucide=\"search\" class=\"search-icon\" aria-hidden=\"true\"></i>\n        <input type=\"search\" name=\"q\" value=\"<%= typeof q !== 'undefined' ? q : '' %>\" placeholder=\"搜索 AI 资讯与工具\" aria-label=\"搜索\">\n        <button type=\"submit\" class=\"search-submit\">搜索</button>\n      </form>\n    </div>\n  </header>\n\n  <div class=\"app-shell\" id=\"appShell\">\n    <aside class=\"cat-sidebar\" id=\"catSidebar\" aria-label=\"分类导航\">\n      <div class=\"cat-sidebar-head\">\n        <span class=\"cat-sidebar-title\">分类</span>\n        <button class=\"cat-collapse\" type=\"button\" id=\"catCollapse\" aria-expanded=\"true\" aria-controls=\"catNav\" title=\"收起 / 展开分类\">\n          <i data-lucide=\"chevrons-left\"></i>\n        </button>\n      </div>\n      <nav class=\"cat-nav\" id=\"catNav\">\n        <a href=\"/\" class=\"cat-item cat-item--home<%= currentPath === '/' ? ' active' : '' %>\"><i data-lucide=\"home\"></i><span>首页</span></a>\n        <a href=\"/category/ai-tools/\" class=\"cat-item<%= currentPath.startsWith('/category/ai-tools') ? ' active' : '' %>\"><i data-lucide=\"layout-grid\"></i><span>AI工具</span></a>\n        <a href=\"/category/ai-news/\" class=\"cat-item<%= currentPath.startsWith('/category/ai-news') ? ' active' : '' %>\"><i data-lucide=\"newspaper\"></i><span>AI资讯</span></a>\n        <p class=\"cat-group-label\">工具细分</p>\n        <% categories.filter(function(c) { return c.kind === 'tool' && !c.aggregate; }).forEach(function(c) { %>\n          <a href=\"/category/<%= c.slug %>/\" class=\"cat-item<%= currentPath.startsWith('/category/' + c.slug) ? ' active' : '' %>\" title=\"<%= c.name %>\">\n            <i data-lucide=\"circle-dot\"></i><span><%= c.name %></span>\n          </a>\n        <% }) %>\n      </nav>\n    </aside>\n\n    <div class=\"app-main\">\n      <%- body %>\n    </div>\n  </div>\n\n  <footer class=\"site-footer\">\n    <div class=\"container footer-grid\">\n      <div class=\"footer-col footer-about\">\n        <a class=\"brand brand--footer\" href=\"/\">\n          <span class=\"brand-mark\">AI</span>\n          <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n        </a>\n        <p><%= siteTagline %>，第一时间看懂 AI 世界正在发生什么。</p>\n        <p class=\"footer-note\">© <%= year %> <%= siteName %> · 保留所有权利</p>\n      </div>\n      <div class=\"footer-col\">\n        <h3>热门分类</h3>\n        <ul>\n          <% categories.slice(0, 8).forEach(function(c) { %>\n            <li><a href=\"/category/<%= c.slug %>/\"><%= c.name %></a></li>\n          <% }) %>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>热门标签</h3>\n        <div class=\"tag-cloud\">\n          <% tags.slice(0, 12).forEach(function(t) { %>\n            <a href=\"/tag/<%= t.slug %>/\"><%= t.name %></a>\n          <% }) %>\n        </div>\n      </div>\n      <div class=\"footer-col\">\n        <h3>内容</h3>\n        <ul>\n          <li><a href=\"/category/ai-news/\">最新资讯</a></li>\n          <li><a href=\"/category/ai-tools/\">热门工具</a></li>\n          <li><a href=\"/search/\">站内搜索</a></li>\n          <li><a href=\"/partner/\">收录与合作</a></li>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>关于</h3>\n        <ul>\n          <li><a href=\"/about/\">关于我们</a></li>\n        </ul>\n        <ul class=\"footer-mini\">\n          <li><a href=\"/privacy/\">隐私政策</a></li>\n          <li><a href=\"/terms/\">服务条款</a></li>\n        </ul>\n      </div>\n    </div>\n  </footer>\n\n  <script src=\"/vendor/lucide.min.js\"></script>\n  <script src=\"/app.js\"></script>\n</body>\n</html>\n"
+  , __lines = "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"baidu-site-verification\" content=\"codeva-kPI4fbXpAn\" />\n  <title><%= pageTitle || siteName %></title>\n  <meta name=\"description\" content=\"<%= pageDescription || siteTagline %>\">\n  <link rel=\"canonical\" href=\"<%= canonical || siteUrl %>\">\n  <meta property=\"og:site_name\" content=\"<%= siteName %>\">\n  <meta property=\"og:title\" content=\"<%= pageTitle || siteName %>\">\n  <meta property=\"og:description\" content=\"<%= pageDescription || siteTagline %>\">\n  <meta property=\"og:url\" content=\"<%= canonical || siteUrl %>\">\n  <meta property=\"og:type\" content=\"website\">\n  <meta name=\"twitter:card\" content=\"summary\">\n  <% if (jsonLd) { %><script type=\"application/ld+json\"><%- jsonLd %></script><% } %>\n   <link rel=\"stylesheet\" href=\"/styles.css?v=20261214.01\">\n  <link rel=\"alternate\" type=\"application/rss+xml\" title=\"<%= siteName %> RSS\" href=\"<%= siteUrl %>/rss.xml\">\n  <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n  <% if (adsenseClient) { %>\n  <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= adsenseClient %>\" crossorigin=\"anonymous\"></script>\n  <% } %>\n  <% if (googleAnalyticsId) { %>\n  <script async src=\"https://www.googletagmanager.com/gtag/js?id=<%= googleAnalyticsId %>\"></script>\n  <script>\n    window.dataLayer = window.dataLayer || [];\n    function gtag(){dataLayer.push(arguments);}\n    gtag('js', new Date());\n    gtag('config', '<%= googleAnalyticsId %>');\n  </script>\n  <% } %>\n</head>\n<body>\n  <header class=\"site-header\">\n    <div class=\"container header-inner\">\n      <a class=\"brand\" href=\"/\">\n        <span class=\"brand-mark\">AI</span>\n        <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n      </a>\n      <nav class=\"nav-links\" aria-label=\"主导航\">\n        <a href=\"/category/ai-tools/\" class=\"<%= currentPath.startsWith('/category/ai-tools') ? 'active' : '' %>\">AI工具</a>\n        <a href=\"/category/ai-news/\" class=\"<%= currentPath.startsWith('/category/ai-news') ? 'active' : '' %>\">AI资讯</a>\n        <a href=\"/partner/\" class=\"<%= currentPath.startsWith('/partner') ? 'active' : '' %>\">收录与合作</a>\n        <a href=\"/about/\" class=\"<%= currentPath.startsWith('/about') ? 'active' : '' %>\">关于我们</a>\n      </nav>\n      <form class=\"search-form\" action=\"/search/\" method=\"get\" role=\"search\">\n        <i data-lucide=\"search\" class=\"search-icon\" aria-hidden=\"true\"></i>\n        <input type=\"search\" name=\"q\" value=\"<%= typeof q !== 'undefined' ? q : '' %>\" placeholder=\"搜索 AI 资讯与工具\" aria-label=\"搜索\">\n        <button type=\"submit\" class=\"search-submit\">搜索</button>\n      </form>\n    </div>\n  </header>\n\n  <div class=\"app-shell\" id=\"appShell\">\n    <aside class=\"cat-sidebar\" id=\"catSidebar\" aria-label=\"分类导航\">\n      <div class=\"cat-sidebar-head\">\n        <span class=\"cat-sidebar-title\">分类</span>\n        <button class=\"cat-collapse\" type=\"button\" id=\"catCollapse\" aria-expanded=\"true\" aria-controls=\"catNav\" title=\"收起 / 展开分类\">\n          <i data-lucide=\"chevrons-left\"></i>\n        </button>\n      </div>\n      <nav class=\"cat-nav\" id=\"catNav\">\n        <a href=\"/\" class=\"cat-item cat-item--home<%= currentPath === '/' ? ' active' : '' %>\"><i data-lucide=\"home\"></i><span>首页</span></a>\n        <a href=\"/category/ai-tools/\" class=\"cat-item<%= currentPath.startsWith('/category/ai-tools') ? ' active' : '' %>\"><i data-lucide=\"layout-grid\"></i><span>AI工具</span></a>\n        <a href=\"/category/ai-news/\" class=\"cat-item<%= currentPath.startsWith('/category/ai-news') ? ' active' : '' %>\"><i data-lucide=\"newspaper\"></i><span>AI资讯</span></a>\n        <p class=\"cat-group-label\">工具细分</p>\n        <% categories.filter(function(c) { return c.kind === 'tool' && !c.aggregate; }).forEach(function(c) { %>\n          <a href=\"/category/<%= c.slug %>/\" class=\"cat-item<%= currentPath.startsWith('/category/' + c.slug) ? ' active' : '' %>\" title=\"<%= c.name %>\">\n            <i data-lucide=\"circle-dot\"></i><span><%= c.name %></span>\n          </a>\n        <% }) %>\n      </nav>\n    </aside>\n\n    <div class=\"app-main\">\n      <%- body %>\n    </div>\n  </div>\n\n  <footer class=\"site-footer\">\n    <div class=\"container footer-grid\">\n      <div class=\"footer-col footer-about\">\n        <a class=\"brand brand--footer\" href=\"/\">\n          <span class=\"brand-mark\">AI</span>\n          <span class=\"brand-text\">AI 潮汐<em>AI 资讯与工具库</em></span>\n        </a>\n        <p><%= siteTagline %>，第一时间看懂 AI 世界正在发生什么。</p>\n        <p class=\"footer-note\">© <%= year %> <%= siteName %> · 保留所有权利</p>\n      </div>\n      <div class=\"footer-col\">\n        <h3>热门分类</h3>\n        <ul>\n          <% categories.slice(0, 8).forEach(function(c) { %>\n            <li><a href=\"/category/<%= c.slug %>/\"><%= c.name %></a></li>\n          <% }) %>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>热门标签</h3>\n        <div class=\"tag-cloud\">\n          <% tags.slice(0, 12).forEach(function(t) { %>\n            <a href=\"/tag/<%= t.slug %>/\"><%= t.name %></a>\n          <% }) %>\n        </div>\n      </div>\n      <div class=\"footer-col\">\n        <h3>内容</h3>\n        <ul>\n          <li><a href=\"/category/ai-news/\">最新资讯</a></li>\n          <li><a href=\"/category/ai-tools/\">热门工具</a></li>\n          <li><a href=\"/search/\">站内搜索</a></li>\n          <li><a href=\"/partner/\">收录与合作</a></li>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>关于</h3>\n        <ul>\n          <li><a href=\"/about/\">关于我们</a></li>\n          <li><a href=\"/contact/\">联系我们</a></li>\n        </ul>\n        <ul class=\"footer-mini\">\n          <li><a href=\"/privacy/\">隐私政策</a></li>\n          <li><a href=\"/terms/\">服务条款</a></li>\n        </ul>\n      </div>\n    </div>\n  </footer>\n\n  <script src=\"/vendor/lucide.min.js\"></script>\n  <script src=\"/app.js?v=20261214.01\"></script>\n</body>\n</html>\n"
   , __filename = "C:\\Users\\Laptop\\Documents\\Codex\\2026-08-16\\https-www-aihub-cn-tools-deepseek\\outputs\\ai-tides\\views\\layout.ejs";
 try {
   var __output = "";
@@ -93,7 +93,7 @@ pageTitle = __locals.pageTitle,
     ; __append( jsonLd )
     ; __append("</script>")
     ;  } 
-    ; __append("\n   <link rel=\"stylesheet\" href=\"/styles.css?v=20260819.02\">\n  <link rel=\"alternate\" type=\"application/rss+xml\" title=\"")
+    ; __append("\n   <link rel=\"stylesheet\" href=\"/styles.css?v=20261214.01\">\n  <link rel=\"alternate\" type=\"application/rss+xml\" title=\"")
     ; __line = 18
     ; __append(escapeFn( siteName ))
     ; __append(" RSS\" href=\"")
@@ -192,8 +192,8 @@ pageTitle = __locals.pageTitle,
     ; __append("</a>\n          ")
     ; __line = 103
     ;  }) 
-    ; __append("\n        </div>\n      </div>\n      <div class=\"footer-col\">\n        <h3>内容</h3>\n        <ul>\n          <li><a href=\"/category/ai-news/\">最新资讯</a></li>\n          <li><a href=\"/category/ai-tools/\">热门工具</a></li>\n          <li><a href=\"/search/\">站内搜索</a></li>\n          <li><a href=\"/partner/\">收录与合作</a></li>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>关于</h3>\n        <ul>\n          <li><a href=\"/about/\">关于我们</a></li>\n        </ul>\n        <ul class=\"footer-mini\">\n          <li><a href=\"/privacy/\">隐私政策</a></li>\n          <li><a href=\"/terms/\">服务条款</a></li>\n        </ul>\n      </div>\n    </div>\n  </footer>\n\n  <script src=\"/vendor/lucide.min.js\"></script>\n  <script src=\"/app.js\"></script>\n</body>\n</html>\n")
-    ; __line = 132
+    ; __append("\n        </div>\n      </div>\n      <div class=\"footer-col\">\n        <h3>内容</h3>\n        <ul>\n          <li><a href=\"/category/ai-news/\">最新资讯</a></li>\n          <li><a href=\"/category/ai-tools/\">热门工具</a></li>\n          <li><a href=\"/search/\">站内搜索</a></li>\n          <li><a href=\"/partner/\">收录与合作</a></li>\n        </ul>\n      </div>\n      <div class=\"footer-col\">\n        <h3>关于</h3>\n        <ul>\n          <li><a href=\"/about/\">关于我们</a></li>\n          <li><a href=\"/contact/\">联系我们</a></li>\n        </ul>\n        <ul class=\"footer-mini\">\n          <li><a href=\"/privacy/\">隐私政策</a></li>\n          <li><a href=\"/terms/\">服务条款</a></li>\n        </ul>\n      </div>\n    </div>\n  </footer>\n\n  <script src=\"/vendor/lucide.min.js\"></script>\n  <script src=\"/app.js?v=20261214.01\"></script>\n</body>\n</html>\n")
+    ; __line = 133
   return __output;
 } catch (e) {
   rethrow(e, __lines, __filename, __line, escapeFn);
@@ -418,7 +418,7 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<main class=\"list-page\">\n  <div class=\"container\">\n    <header class=\"list-header\">\n      <div>\n        <p class=\"eyebrow\"><%= currentPath.startsWith('/tag/') ? '标签' : currentPath.startsWith('/category/') ? '分类' : '搜索' %></p>\n        <h1><%= title %></h1>\n        <p class=\"list-subtitle\"><%= subtitle %></p>\n      </div>\n      <% if (typeof q !== 'undefined' && q) { %>\n        <a class=\"text-link\" href=\"/search/\">清空搜索 <i data-lucide=\"x\"></i></a>\n      <% } %>\n    </header>\n\n    <div class=\"home-layout\">\n      <section class=\"main-col\">\n        <% if (items.length) { %>\n          <div class=\"post-grid\">\n            <% items.forEach(function(p) { %>\n              <%- include('partials/card', { post: p }) %>\n            <% }) %>\n          </div>\n        <% } else { %>\n          <div class=\"empty-state\">\n            <i data-lucide=\"search-x\"></i>\n            <p><%= emptyText %></p>\n          </div>\n        <% } %>\n      </section>\n\n      <aside class=\"sidebar\">\n        <%- include('partials/ad', { slot: 'list-side-top' }) %>\n        <section class=\"side-card\">\n          <h2><i data-lucide=\"tag\"></i> 热门标签</h2>\n          <div class=\"tag-cloud\">\n            <% tags.slice(0, 16).forEach(function(t) { %>\n              <a href=\"/tag/<%= t.slug %>/\"><%= t.name %></a>\n            <% }) %>\n          </div>\n        </section>\n        <%- include('partials/ad', { slot: 'list-side-bottom' }) %>\n      </aside>\n    </div>\n  </div>\n</main>\n"
+  , __lines = "<main class=\"list-page\">\n  <div class=\"container\">\n    <header class=\"list-header\">\n      <div>\n        <p class=\"eyebrow\"><%= currentPath.startsWith('/tag/') ? '标签' : currentPath.startsWith('/category/') ? '分类' : '搜索' %></p>\n        <h1><%= title %></h1>\n        <p class=\"list-subtitle\"><%= subtitle %></p>\n      </div>\n      <% if (typeof q !== 'undefined' && q) { %>\n        <a class=\"text-link\" href=\"/search/\">清空搜索 <i data-lucide=\"x\"></i></a>\n      <% } %>\n    </header>\n\n    <div class=\"home-layout\">\n      <section class=\"main-col\">\n        <% if (items.length) { %>\n          <div class=\"post-grid\">\n            <% items.forEach(function(p) { %>\n              <%- include('partials/card', { post: p }) %>\n            <% }) %>\n          </div>\n          <% if (typeof pagination !== 'undefined' && pagination && pagination.totalPages > 1) { %>\n            <nav class=\"pagination\" aria-label=\"分页导航\">\n              <div class=\"pagination-pages\">\n                <% if (pagination.prevUrl) { %>\n                  <a class=\"page-btn\" href=\"<%= pagination.prevUrl %>\" rel=\"prev\">上一页</a>\n                <% } else { %>\n                  <span class=\"page-btn is-disabled\" aria-disabled=\"true\">上一页</span>\n                <% } %>\n                <% pagination.pages.forEach(function(pg) { %>\n                  <% if (pg.ellipsis) { %>\n                    <span class=\"page-ellipsis\" aria-hidden=\"true\">…</span>\n                  <% } else if (pg.current) { %>\n                    <span class=\"page-btn is-current\" aria-current=\"page\"><%= pg.num %></span>\n                  <% } else { %>\n                    <a class=\"page-btn\" href=\"<%= pg.url %>\"><%= pg.num %></a>\n                  <% } %>\n                <% }) %>\n                <% if (pagination.nextUrl) { %>\n                  <a class=\"page-btn\" href=\"<%= pagination.nextUrl %>\" rel=\"next\">下一页</a>\n                <% } else { %>\n                  <span class=\"page-btn is-disabled\" aria-disabled=\"true\">下一页</span>\n                <% } %>\n              </div>\n              <p class=\"pagination-meta\">第 <%= pagination.page %> / <%= pagination.totalPages %> 页 · 共 <%= pagination.totalItems %> 篇</p>\n            </nav>\n          <% } %>\n        <% } else { %>\n          <div class=\"empty-state\">\n            <i data-lucide=\"search-x\"></i>\n            <p><%= emptyText %></p>\n          </div>\n        <% } %>\n      </section>\n\n      <aside class=\"sidebar\">\n        <%- include('partials/ad', { slot: 'list-side-top' }) %>\n        <section class=\"side-card\">\n          <h2><i data-lucide=\"tag\"></i> 热门标签</h2>\n          <div class=\"tag-cloud\">\n            <% tags.slice(0, 16).forEach(function(t) { %>\n              <a href=\"/tag/<%= t.slug %>/\"><%= t.name %></a>\n            <% }) %>\n          </div>\n        </section>\n        <%- include('partials/ad', { slot: 'list-side-bottom' }) %>\n      </aside>\n    </div>\n  </div>\n</main>\n"
   , __filename = "C:\\Users\\Laptop\\Documents\\Codex\\2026-08-16\\https-www-aihub-cn-tools-deepseek\\outputs\\ai-tides\\views\\list.ejs";
 try {
   var __output = "";
@@ -433,7 +433,8 @@ currentPath = __locals.currentPath,
   tags = __locals.tags,
   emptyText = __locals.emptyText,
   siteName = __locals.siteName,
-  siteUrl = __locals.siteUrl;
+  siteUrl = __locals.siteUrl,
+  pagination = __locals.pagination;
     ; __append("<main class=\"list-page\">\n  <div class=\"container\">\n    <header class=\"list-header\">\n      <div>\n        <p class=\"eyebrow\">")
     ; __line = 5
     ; __append(escapeFn( currentPath.startsWith('/tag/') ? '标签' : currentPath.startsWith('/category/') ? '分类' : '搜索' ))
@@ -461,34 +462,97 @@ currentPath = __locals.currentPath,
     ; __append("\n            ")
     ; __line = 20
     ;  }) 
-    ; __append("\n          </div>\n        ")
+    ; __append("\n          </div>\n          ")
     ; __line = 22
+    ;  if (typeof pagination !== 'undefined' && pagination && pagination.totalPages > 1) { 
+    ; __append("\n            <nav class=\"pagination\" aria-label=\"分页导航\">\n              <div class=\"pagination-pages\">\n                ")
+    ; __line = 25
+    ;  if (pagination.prevUrl) { 
+    ; __append("\n                  <a class=\"page-btn\" href=\"")
+    ; __line = 26
+    ; __append(escapeFn( pagination.prevUrl ))
+    ; __append("\" rel=\"prev\">上一页</a>\n                ")
+    ; __line = 27
+    ;  } else { 
+    ; __append("\n                  <span class=\"page-btn is-disabled\" aria-disabled=\"true\">上一页</span>\n                ")
+    ; __line = 29
+    ;  } 
+    ; __append("\n                ")
+    ; __line = 30
+    ;  pagination.pages.forEach(function(pg) { 
+    ; __append("\n                  ")
+    ; __line = 31
+    ;  if (pg.ellipsis) { 
+    ; __append("\n                    <span class=\"page-ellipsis\" aria-hidden=\"true\">…</span>\n                  ")
+    ; __line = 33
+    ;  } else if (pg.current) { 
+    ; __append("\n                    <span class=\"page-btn is-current\" aria-current=\"page\">")
+    ; __line = 34
+    ; __append(escapeFn( pg.num ))
+    ; __append("</span>\n                  ")
+    ; __line = 35
+    ;  } else { 
+    ; __append("\n                    <a class=\"page-btn\" href=\"")
+    ; __line = 36
+    ; __append(escapeFn( pg.url ))
+    ; __append("\">")
+    ; __append(escapeFn( pg.num ))
+    ; __append("</a>\n                  ")
+    ; __line = 37
+    ;  } 
+    ; __append("\n                ")
+    ; __line = 38
+    ;  }) 
+    ; __append("\n                ")
+    ; __line = 39
+    ;  if (pagination.nextUrl) { 
+    ; __append("\n                  <a class=\"page-btn\" href=\"")
+    ; __line = 40
+    ; __append(escapeFn( pagination.nextUrl ))
+    ; __append("\" rel=\"next\">下一页</a>\n                ")
+    ; __line = 41
+    ;  } else { 
+    ; __append("\n                  <span class=\"page-btn is-disabled\" aria-disabled=\"true\">下一页</span>\n                ")
+    ; __line = 43
+    ;  } 
+    ; __append("\n              </div>\n              <p class=\"pagination-meta\">第 ")
+    ; __line = 45
+    ; __append(escapeFn( pagination.page ))
+    ; __append(" / ")
+    ; __append(escapeFn( pagination.totalPages ))
+    ; __append(" 页 · 共 ")
+    ; __append(escapeFn( pagination.totalItems ))
+    ; __append(" 篇</p>\n            </nav>\n          ")
+    ; __line = 47
+    ;  } 
+    ; __append("\n        ")
+    ; __line = 48
     ;  } else { 
     ; __append("\n          <div class=\"empty-state\">\n            <i data-lucide=\"search-x\"></i>\n            <p>")
-    ; __line = 25
+    ; __line = 51
     ; __append(escapeFn( emptyText ))
     ; __append("</p>\n          </div>\n        ")
-    ; __line = 27
+    ; __line = 53
     ;  } 
     ; __append("\n      </section>\n\n      <aside class=\"sidebar\">\n        ")
-    ; __line = 31
+    ; __line = 57
     ; __append( include('partials/ad', { slot: 'list-side-top' }) )
     ; __append("\n        <section class=\"side-card\">\n          <h2><i data-lucide=\"tag\"></i> 热门标签</h2>\n          <div class=\"tag-cloud\">\n            ")
-    ; __line = 35
+    ; __line = 61
     ;  tags.slice(0, 16).forEach(function(t) { 
     ; __append("\n              <a href=\"/tag/")
-    ; __line = 36
+    ; __line = 62
     ; __append(escapeFn( t.slug ))
     ; __append("/\">")
     ; __append(escapeFn( t.name ))
     ; __append("</a>\n            ")
-    ; __line = 37
+    ; __line = 63
     ;  }) 
     ; __append("\n          </div>\n        </section>\n        ")
-    ; __line = 40
+    ; __line = 66
     ; __append( include('partials/ad', { slot: 'list-side-bottom' }) )
     ; __append("\n      </aside>\n    </div>\n  </div>\n</main>\n")
-    ; __line = 45
+    ; __line = 71
   return __output;
 } catch (e) {
   rethrow(e, __lines, __filename, __line, escapeFn);
@@ -541,7 +605,7 @@ function encode_char(c) {
 };
 ;
 var __line = 1
-  , __lines = "<main class=\"tool-page <%= post.kind === 'news' ? 'tool-page--news' : '' %>\">\n  <div class=\"container\">\n    <nav class=\"breadcrumb\" aria-label=\"面包屑\">\n      <a href=\"/\">首页</a>\n      <span>/</span>\n      <a href=\"/category/<%= post.category %>/\"><%= post.categoryName %></a>\n      <span>/</span>\n      <span class=\"current\"><%= post.title.split(' - ')[0] %></span>\n    </nav>\n\n    <header class=\"tool-hero\">\n      <div class=\"tool-cover\">\n        <% if (post.cover && post.cover.url) { %>\n          <img src=\"<%= post.cover.url %>\" alt=\"<%= post.title %>\" loading=\"lazy\">\n        <% } else { %>\n          <span class=\"letter-tile letter-tile--lg\" style=\"background-color: <%= post.cover ? post.cover.color : '#e5484d' %>\"><%= post.cover ? post.cover.letter : 'AI' %></span>\n        <% } %>\n      </div>\n      <div class=\"tool-hero-body\">\n        <h1><%= post.title %></h1>\n        <% if (post.subtitle) { %><p class=\"tool-subtitle\"><%= post.subtitle %></p><% } %>\n        <div class=\"tool-meta\">\n          <a class=\"chip chip--category\" href=\"/category/<%= post.category %>/\"><i data-lucide=\"folder\"></i><%= post.categoryName %></a>\n          <% (post.tags || []).slice(0, 5).forEach(function(t) { %>\n            <a class=\"chip\" href=\"/tag/<%= encodeURIComponent(t) %>/\"><i data-lucide=\"tag\"></i><%= t %></a>\n          <% }) %>\n        </div>\n        <div class=\"tool-actions\">\n          <% if (post.kind === 'news') { %>\n            <% if (post.sourceUrl) { %>\n              <a class=\"btn btn--primary\" href=\"<%= post.sourceUrl %>\" rel=\"nofollow noopener\" target=\"_blank\">\n                <i data-lucide=\"external-link\"></i> 阅读原文\n              </a>\n            <% } %>\n          <% } else if (post.recommendUrl) { %>\n            <a class=\"btn btn--primary\" href=\"<%= post.recommendUrl %>\" rel=\"nofollow noopener sponsored\" target=\"_blank\">\n              <i data-lucide=\"badge-dollar-sign\"></i> 链接直达\n            </a>\n            <% if (post.recommendNote) { %>\n              <span class=\"tool-action-note\"><%= post.recommendNote %></span>\n            <% } %>\n          <% } else if (post.officialUrl) { %>\n            <a class=\"btn btn--primary\" href=\"<%= post.officialUrl %>\" rel=\"nofollow noopener\" target=\"_blank\">\n              <i data-lucide=\"external-link\"></i> 访问官网\n            </a>\n          <% } %>\n          <button class=\"btn btn--ghost copy-link\" data-url=\"<%= canonical %>\">\n            <i data-lucide=\"link\"></i> 复制链接\n          </button>\n        </div>\n      </div>\n      <div class=\"tool-facts\">\n        <div><span><%= post.kind === 'news' ? '发布日期' : '内容类型' %></span><strong><%= post.kind === 'news' ? post.publishedAt.slice(0, 10) : '工具收录' %></strong></div>\n        <div><span>热度指数</span><strong><%= post.hotScore %></strong></div>\n        <div><span>阅读时长</span><strong><%= post.sections.length ? post.sections.map(function(s){return s.body;}).join('').replace(/<[^>]+>/g,'').length : 0 %> 字</strong></div>\n      </div>\n    </header>\n\n    <% if (post.kind === 'tool' && (post.officialUrl || post.recommendUrl)) { %>\n      <section class=\"official-band\" aria-label=\"官网直达\">\n        <div class=\"official-band-title\">\n          <i data-lucide=\"globe\"></i>\n          <span><%= post.recommendUrl ? '链接直达' : '官网直达' %></span>\n        </div>\n        <div class=\"official-links\">\n          <% if (post.recommendUrl) { %>\n            <a href=\"<%= post.recommendUrl %>\" rel=\"nofollow noopener sponsored\" target=\"_blank\">\n              <span class=\"official-link-name\"><%= post.title.split(' - ')[0] %> 链接直达</span>\n              <span class=\"official-link-url\"><%= post.recommendUrl.replace(/^https?:\\/\\//, '').replace(/\\/+$/, '') %></span>\n              <i data-lucide=\"badge-dollar-sign\"></i>\n            </a>\n            <% if (post.recommendNote) { %>\n              <p class=\"official-link-note\"><%= post.recommendNote %></p>\n            <% } %>\n          <% } else if (post.officialUrl) { %>\n            <a href=\"<%= post.officialUrl %>\" rel=\"nofollow noopener\" target=\"_blank\">\n              <span class=\"official-link-name\"><%= post.title.split(' - ')[0] %> 官网</span>\n              <span class=\"official-link-url\"><%= post.officialUrl.replace(/^https?:\\/\\//, '').replace(/\\/+$/, '') %></span>\n              <i data-lucide=\"external-link\"></i>\n            </a>\n          <% } %>\n        </div>\n      </section>\n    <% } %>\n\n    <div class=\"tool-layout\">\n      <article class=\"article\">\n        <% if (toc.length > 2) { %>\n          <nav class=\"toc\" aria-label=\"目录\">\n            <p>目录</p>\n            <ol>\n              <% toc.forEach(function(t) { %>\n                <li><a href=\"#<%= t.id %>\"><%= t.heading %></a></li>\n              <% }) %>\n            </ol>\n          </nav>\n        <% } %>\n\n        <%- include('partials/ad', { slot: 'article-top' }) %>\n\n        <% if (post.kind === 'tool' && post.screenshots && post.screenshots.length) { %>\n          <section class=\"tool-gallery\" id=\"screenshots\">\n            <div class=\"section-block-head\">\n              <h2>产品界面</h2>\n              <p>来自官网与产品公开页的产品图与界面素材</p>\n            </div>\n            <div class=\"tool-shot-grid\">\n              <% post.screenshots.forEach(function(src, i) { %>\n                <a class=\"tool-shot\" href=\"<%= post.recommendUrl || post.officialUrl || post.sourceUrl || '#' %>\" rel=\"nofollow noopener\" target=\"_blank\">\n                  <img src=\"<%= src %>\" alt=\"<%= post.title %> 截图 <%= i + 1 %>\" loading=\"lazy\">\n                </a>\n              <% }) %>\n            </div>\n          </section>\n        <% } %>\n\n        <% (post.sections || []).forEach(function(s, i) { %>\n          <section class=\"section-block\" id=\"<%= 'sec-' + (i + 1) %>\">\n            <h2><%= s.heading %></h2>\n            <div class=\"prose\"><%- s.body %></div>\n            <% if (i === 1) { %><%- include('partials/ad', { slot: 'article-middle' }) %><% } %>\n          </section>\n        <% }) %>\n\n        <% if (post.kind === 'news') { %>\n          <section class=\"section-block\" id=\"source-note\">\n            <h2>来源与说明</h2>\n            <div class=\"prose\">\n              <p>本文由 AI 潮汐编辑部基于官方公告与公开资料整理，补充了行业影响、适用场景和行动建议，帮助你在阅读原文前先理解这条信息为什么重要。</p>\n              <% if (post.sourceUrl) { %>\n                <p>原始来源：<a href=\"<%= post.sourceUrl %>\" rel=\"nofollow noopener\" target=\"_blank\"><%= post.sourceUrl %></a></p>\n              <% } %>\n              <p>如发现事实、价格或链接有误，可通过 <a href=\"/contact/\">联系我们</a> 提交更正。</p>\n            </div>\n          </section>\n        <% } %>\n\n        <% if (post.kind === 'tool' && (post.officialUrl || post.recommendUrl)) { %>\n          <section class=\"section-block\" id=\"official-links\">\n            <h2><%= post.recommendUrl ? '链接直达' : '官网直达' %></h2>\n            <div class=\"prose\">\n              <p><%= post.recommendUrl ? '想亲自上手体验，直接从推荐入口出发：' : '想亲自上手体验，直接从官方入口出发：' %></p>\n              <ul class=\"official-list\">\n                <% if (post.recommendUrl) { %>\n                  <li>\n                    <a href=\"<%= post.recommendUrl %>\" rel=\"nofollow noopener sponsored\" target=\"_blank\">\n                      <span class=\"official-list-name\">链接直达</span>\n                      <span class=\"official-list-url\"><%= post.recommendUrl.replace(/^https?:\\/\\//, '').replace(/\\/+$/, '') %></span>\n                      <i data-lucide=\"badge-dollar-sign\"></i>\n                    </a>\n                    <% if (post.recommendNote) { %>\n                      <p class=\"official-list-note\"><%= post.recommendNote %></p>\n                    <% } %>\n                  </li>\n                <% } else if (post.officialUrl) { %>\n                  <li>\n                    <a href=\"<%= post.officialUrl %>\" rel=\"nofollow noopener\" target=\"_blank\">\n                      <span class=\"official-list-name\"><%= post.title.split(' - ')[0] %> 官网</span>\n                      <span class=\"official-list-url\"><%= post.officialUrl.replace(/^https?:\\/\\//, '').replace(/\\/+$/, '') %></span>\n                      <i data-lucide=\"external-link\"></i>\n                    </a>\n                  </li>\n                <% } %>\n              </ul>\n            </div>\n          </section>\n        <% } %>\n\n        <% if (post.faq && post.faq.length) { %>\n          <section class=\"section-block\" id=\"faq\">\n            <h2>常见问题</h2>\n            <div class=\"faq-list\">\n              <% post.faq.forEach(function(f) { %>\n                <details class=\"faq-item\">\n                  <summary><%= f.q %></summary>\n                  <p><%= f.a %></p>\n                </details>\n              <% }) %>\n            </div>\n          </section>\n        <% } %>\n\n        <div class=\"article-bottom\">\n          <div class=\"prev-next\">\n            <% if (next) { %>\n              <a href=\"/tool/<%= next.slug %>/\">\n                <span>上一篇</span>\n                <strong><%= next.title.split(' - ')[0] %></strong>\n              </a>\n            <% } %>\n            <% if (prev) { %>\n              <a href=\"/tool/<%= prev.slug %>/\">\n                <span>下一篇</span>\n                <strong><%= prev.title.split(' - ')[0] %></strong>\n              </a>\n            <% } %>\n          </div>\n          <div class=\"tag-cloud tag-cloud--bottom\">\n            <% (post.tags || []).forEach(function(t) { %>\n              <a href=\"/tag/<%= encodeURIComponent(t) %>/\"><%= t %></a>\n            <% }) %>\n          </div>\n        </div>\n      </article>\n\n      <aside class=\"sidebar sidebar--article\">\n        <%- include('partials/ad', { slot: 'article-side-top' }) %>\n\n        <section class=\"side-card\">\n          <h2>相关<%= post.kind === 'news' ? '资讯' : '工具' %></h2>\n          <div class=\"related-list\">\n            <% related.forEach(function(p) { %>\n              <a href=\"/tool/<%= p.slug %>/\" class=\"related-item\">\n                <% if (p.cover && p.cover.url) { %>\n                  <img src=\"<%= p.cover.url %>\" alt=\"\">\n                <% } else { %>\n                  <span class=\"letter-tile\" style=\"background-color: <%= p.cover ? p.cover.color : '#e5484d' %>\"><%= p.cover ? p.cover.letter : 'AI' %></span>\n                <% } %>\n                <span><strong><%= p.title.split(' - ')[0] %></strong><em><%= p.categoryName %></em></span>\n              </a>\n            <% }) %>\n            <% if (!related.length) { %><p class=\"muted\">暂无相关内容。</p><% } %>\n          </div>\n        </section>\n\n        <section class=\"side-card\">\n          <h2>最新内容</h2>\n          <ol class=\"rank-list\">\n            <% (latest || []).slice(0, 6).forEach(function(p, i) { %>\n              <li>\n                <span class=\"rank-no\"><%= i + 1 %></span>\n                <a href=\"/tool/<%= p.slug %>/\">\n                  <strong><%= p.title.split(' - ')[0] %></strong>\n                  <span><%= p.kind === 'news' ? p.publishedAt.slice(0, 10) : p.categoryName %></span>\n                </a>\n              </li>\n            <% }) %>\n          </ol>\n        </section>\n\n        <%- include('partials/ad', { slot: 'article-side-bottom' }) %>\n      </aside>\n    </div>\n  </div>\n</main>\n"
+  , __lines = "<main class=\"tool-page <%= post.kind === 'news' ? 'tool-page--news' : '' %>\">\n  <div class=\"container\">\n    <nav class=\"breadcrumb\" aria-label=\"面包屑\">\n      <a href=\"/\">首页</a>\n      <span>/</span>\n      <a href=\"/category/<%= post.category %>/\"><%= post.categoryName %></a>\n      <span>/</span>\n      <span class=\"current\"><%= post.title.split(' - ')[0] %></span>\n    </nav>\n\n    <header class=\"tool-hero\">\n      <div class=\"tool-cover\">\n        <% if (post.cover && post.cover.url) { %>\n          <img src=\"<%= post.cover.url %>\" alt=\"<%= post.title %>\" loading=\"lazy\">\n        <% } else { %>\n          <span class=\"letter-tile letter-tile--lg\" style=\"background-color: <%= post.cover ? post.cover.color : '#e5484d' %>\"><%= post.cover ? post.cover.letter : 'AI' %></span>\n        <% } %>\n      </div>\n      <div class=\"tool-hero-body\">\n        <h1><%= post.title %></h1>\n        <% if (post.subtitle) { %><p class=\"tool-subtitle\"><%= post.subtitle %></p><% } %>\n        <div class=\"tool-meta\">\n          <a class=\"chip chip--category\" href=\"/category/<%= post.category %>/\"><i data-lucide=\"folder\"></i><%= post.categoryName %></a>\n          <% (post.tags || []).slice(0, 5).forEach(function(t) { %>\n            <a class=\"chip\" href=\"/tag/<%= encodeURIComponent(t) %>/\"><i data-lucide=\"tag\"></i><%= t %></a>\n          <% }) %>\n        </div>\n        <div class=\"tool-actions\">\n          <% if (post.kind === 'news') { %>\n            <% if (post.sourceUrl) { %>\n              <a class=\"btn btn--primary\" href=\"<%= post.sourceUrl %>\" rel=\"nofollow noopener\" target=\"_blank\">\n                <i data-lucide=\"external-link\"></i> 阅读原文\n              </a>\n            <% } %>\n          <% } else if (post.recommendUrl) { %>\n            <a class=\"btn btn--primary\" href=\"<%= post.recommendUrl %>\" rel=\"nofollow noopener sponsored\" target=\"_blank\">\n              <i data-lucide=\"badge-dollar-sign\"></i> 链接直达\n            </a>\n            <% if (post.recommendNote) { %>\n              <span class=\"tool-action-note\"><%= post.recommendNote %></span>\n            <% } %>\n          <% } else if (post.officialUrl) { %>\n            <a class=\"btn btn--primary\" href=\"<%= post.officialUrl %>\" rel=\"nofollow noopener\" target=\"_blank\">\n              <i data-lucide=\"external-link\"></i> 访问官网\n            </a>\n          <% } %>\n          <button class=\"btn btn--ghost copy-link\" data-url=\"<%= canonical %>\">\n            <i data-lucide=\"link\"></i> 复制链接\n          </button>\n        </div>\n      </div>\n      <div class=\"tool-facts\">\n        <div><span><%= post.kind === 'news' ? '发布日期' : '内容类型' %></span><strong><%= post.kind === 'news' ? post.publishedAt.slice(0, 10) : '工具收录' %></strong></div>\n        <div><span>热度指数</span><strong><%= post.hotScore %></strong></div>\n        <div><span>阅读时长</span><strong><%= post.sections.length ? post.sections.map(function(s){return s.body;}).join('').replace(/<[^>]+>/g,'').length : 0 %> 字</strong></div>\n      </div>\n    </header>\n\n    <% if (post.kind === 'tool' && (post.officialUrl || post.recommendUrl)) { %>\n      <section class=\"official-band\" aria-label=\"官网直达\">\n        <div class=\"official-band-title\">\n          <i data-lucide=\"globe\"></i>\n          <span><%= post.recommendUrl ? '链接直达' : '官网直达' %></span>\n        </div>\n        <div class=\"official-links\">\n          <% if (post.recommendUrl) { %>\n            <a href=\"<%= post.recommendUrl %>\" rel=\"nofollow noopener sponsored\" target=\"_blank\">\n              <span class=\"official-link-name\"><%= post.title.split(' - ')[0] %> 链接直达</span>\n              <span class=\"official-link-url\"><%= post.recommendUrl.replace(/^https?:\\/\\//, '').replace(/\\/+$/, '') %></span>\n              <i data-lucide=\"badge-dollar-sign\"></i>\n            </a>\n            <% if (post.recommendNote) { %>\n              <p class=\"official-link-note\"><%= post.recommendNote %></p>\n            <% } %>\n          <% } else if (post.officialUrl) { %>\n            <a href=\"<%= post.officialUrl %>\" rel=\"nofollow noopener\" target=\"_blank\">\n              <span class=\"official-link-name\"><%= post.title.split(' - ')[0] %> 官网</span>\n              <span class=\"official-link-url\"><%= post.officialUrl.replace(/^https?:\\/\\//, '').replace(/\\/+$/, '') %></span>\n              <i data-lucide=\"external-link\"></i>\n            </a>\n          <% } %>\n        </div>\n      </section>\n    <% } %>\n\n    <div class=\"tool-layout\">\n      <article class=\"article\">\n        <% if (toc.length > 2) { %>\n          <nav class=\"toc\" aria-label=\"目录\">\n            <p>目录</p>\n            <ol>\n              <% toc.forEach(function(t) { %>\n                <li><a href=\"#<%= t.id %>\"><%= t.heading %></a></li>\n              <% }) %>\n            </ol>\n          </nav>\n        <% } %>\n\n        <%- include('partials/ad', { slot: 'article-top' }) %>\n\n        <% if (post.kind === 'tool' && post.screenshots && post.screenshots.length) { %>\n          <section class=\"tool-gallery\" id=\"screenshots\">\n            <div class=\"section-block-head\">\n              <h2>产品界面</h2>\n              <p>来自官网与产品公开页的产品图与界面素材</p>\n            </div>\n            <div class=\"tool-shot-grid\">\n              <% post.screenshots.forEach(function(src, i) { %>\n                <a class=\"tool-shot\" href=\"<%= post.recommendUrl || post.officialUrl || post.sourceUrl || '#' %>\" rel=\"nofollow noopener\" target=\"_blank\">\n                  <img src=\"<%= src %>\" alt=\"<%= post.title %> 截图 <%= i + 1 %>\" loading=\"lazy\">\n                </a>\n              <% }) %>\n            </div>\n          </section>\n        <% } %>\n\n        <% (post.sections || []).forEach(function(s, i) { %>\n          <section class=\"section-block\" id=\"<%= 'sec-' + (i + 1) %>\">\n            <h2><%= s.heading %></h2>\n            <div class=\"prose\"><%- s.body %></div>\n            <% if (i === 1) { %><%- include('partials/ad', { slot: 'article-middle' }) %><% } %>\n          </section>\n        <% }) %>\n\n        <% if (post.kind === 'news') { %>\n          <section class=\"section-block\" id=\"source-note\">\n            <h2>来源与说明</h2>\n            <div class=\"prose\">\n              <p>本文由 AI 潮汐编辑部基于官方公告与公开资料整理，补充了行业影响、适用场景和行动建议，帮助你在阅读原文前先理解这条信息为什么重要。</p>\n              <% if (post.sourceUrl) { %>\n                <p>原始来源：<a href=\"<%= post.sourceUrl %>\" rel=\"nofollow noopener\" target=\"_blank\"><%= post.sourceUrl %></a></p>\n              <% } %>\n              <p>如发现事实、价格或链接有误，可通过 <a href=\"/contact/\">联系我们</a> 提交更正。</p>\n            </div>\n          </section>\n        <% } %>\n\n        <% if (post.kind === 'tool' && (post.officialUrl || post.recommendUrl)) { %>\n          <section class=\"section-block\" id=\"official-links\">\n            <h2><%= post.recommendUrl ? '链接直达' : '官网直达' %></h2>\n            <div class=\"prose\">\n              <p><%= post.recommendUrl ? '想亲自上手体验，直接从推荐入口出发：' : '想亲自上手体验，直接从官方入口出发：' %></p>\n              <ul class=\"official-list\">\n                <% if (post.recommendUrl) { %>\n                  <li>\n                    <a href=\"<%= post.recommendUrl %>\" rel=\"nofollow noopener sponsored\" target=\"_blank\">\n                      <span class=\"official-list-name\">链接直达</span>\n                      <span class=\"official-list-url\"><%= post.recommendUrl.replace(/^https?:\\/\\//, '').replace(/\\/+$/, '') %></span>\n                      <i data-lucide=\"badge-dollar-sign\"></i>\n                    </a>\n                    <% if (post.recommendNote) { %>\n                      <p class=\"official-list-note\"><%= post.recommendNote %></p>\n                    <% } %>\n                  </li>\n                <% } else if (post.officialUrl) { %>\n                  <li>\n                    <a href=\"<%= post.officialUrl %>\" rel=\"nofollow noopener\" target=\"_blank\">\n                      <span class=\"official-list-name\"><%= post.title.split(' - ')[0] %> 官网</span>\n                      <span class=\"official-list-url\"><%= post.officialUrl.replace(/^https?:\\/\\//, '').replace(/\\/+$/, '') %></span>\n                      <i data-lucide=\"external-link\"></i>\n                    </a>\n                  </li>\n                <% } %>\n              </ul>\n            </div>\n          </section>\n        <% } %>\n\n        <% if (post.faq && post.faq.length) { %>\n          <section class=\"section-block\" id=\"faq\">\n            <h2>常见问题</h2>\n            <div class=\"faq-list\">\n              <% post.faq.forEach(function(f) { %>\n                <details class=\"faq-item\">\n                  <summary><%= f.q %></summary>\n                  <p><%= f.a %></p>\n                </details>\n              <% }) %>\n            </div>\n          </section>\n        <% } %>\n\n        <section class=\"author-card\" aria-label=\"作者介绍\">\n          <div class=\"author-avatar\" aria-hidden=\"true\">FT</div>\n          <div class=\"author-body\">\n            <div class=\"author-head\">\n              <strong>田富林（Fulin Tian）</strong>\n              <span class=\"author-role\">AI 潮汐主理人</span>\n            </div>\n            <p class=\"author-bio\">独立开发者与 AI 工具长期实测者，持续追踪大模型、AI 编程与 Agent 工作流一线实践。内容依据官方文档与实际体验持续更新。</p>\n            <div class=\"author-links\">\n              <a href=\"/about/\">关于作者</a>\n              <span>·</span>\n              <a href=\"/contact/\">纠错与联系</a>\n              <span>·</span>\n              <a href=\"mailto:fulin.tian@icloud.com\">fulin.tian@icloud.com</a>\n            </div>\n          </div>\n        </section>\n\n        <div class=\"article-bottom\">\n          <div class=\"prev-next\">\n            <% if (next) { %>\n              <a href=\"/tool/<%= next.slug %>/\">\n                <span>上一篇</span>\n                <strong><%= next.title.split(' - ')[0] %></strong>\n              </a>\n            <% } %>\n            <% if (prev) { %>\n              <a href=\"/tool/<%= prev.slug %>/\">\n                <span>下一篇</span>\n                <strong><%= prev.title.split(' - ')[0] %></strong>\n              </a>\n            <% } %>\n          </div>\n          <div class=\"tag-cloud tag-cloud--bottom\">\n            <% (post.tags || []).forEach(function(t) { %>\n              <a href=\"/tag/<%= encodeURIComponent(t) %>/\"><%= t %></a>\n            <% }) %>\n          </div>\n        </div>\n      </article>\n\n      <aside class=\"sidebar sidebar--article\">\n        <%- include('partials/ad', { slot: 'article-side-top' }) %>\n\n        <section class=\"side-card\">\n          <h2>相关<%= post.kind === 'news' ? '资讯' : '工具' %></h2>\n          <div class=\"related-list\">\n            <% related.forEach(function(p) { %>\n              <a href=\"/tool/<%= p.slug %>/\" class=\"related-item\">\n                <% if (p.cover && p.cover.url) { %>\n                  <img src=\"<%= p.cover.url %>\" alt=\"\">\n                <% } else { %>\n                  <span class=\"letter-tile\" style=\"background-color: <%= p.cover ? p.cover.color : '#e5484d' %>\"><%= p.cover ? p.cover.letter : 'AI' %></span>\n                <% } %>\n                <span><strong><%= p.title.split(' - ')[0] %></strong><em><%= p.categoryName %></em></span>\n              </a>\n            <% }) %>\n            <% if (!related.length) { %><p class=\"muted\">暂无相关内容。</p><% } %>\n          </div>\n        </section>\n\n        <section class=\"side-card\">\n          <h2>最新内容</h2>\n          <ol class=\"rank-list\">\n            <% (latest || []).slice(0, 6).forEach(function(p, i) { %>\n              <li>\n                <span class=\"rank-no\"><%= i + 1 %></span>\n                <a href=\"/tool/<%= p.slug %>/\">\n                  <strong><%= p.title.split(' - ')[0] %></strong>\n                  <span><%= p.kind === 'news' ? p.publishedAt.slice(0, 10) : p.categoryName %></span>\n                </a>\n              </li>\n            <% }) %>\n          </ol>\n        </section>\n\n        <%- include('partials/ad', { slot: 'article-side-bottom' }) %>\n      </aside>\n    </div>\n  </div>\n</main>\n"
   , __filename = "C:\\Users\\Laptop\\Documents\\Codex\\2026-08-16\\https-www-aihub-cn-tools-deepseek\\outputs\\ai-tides\\views\\tool.ejs";
 try {
   var __output = "";
@@ -852,106 +916,106 @@ post = __locals.post,
     ; __append("\n            </div>\n          </section>\n        ")
     ; __line = 181
     ;  } 
-    ; __append("\n\n        <div class=\"article-bottom\">\n          <div class=\"prev-next\">\n            ")
-    ; __line = 185
+    ; __append("\n\n        <section class=\"author-card\" aria-label=\"作者介绍\">\n          <div class=\"author-avatar\" aria-hidden=\"true\">FT</div>\n          <div class=\"author-body\">\n            <div class=\"author-head\">\n              <strong>田富林（Fulin Tian）</strong>\n              <span class=\"author-role\">AI 潮汐主理人</span>\n            </div>\n            <p class=\"author-bio\">独立开发者与 AI 工具长期实测者，持续追踪大模型、AI 编程与 Agent 工作流一线实践。内容依据官方文档与实际体验持续更新。</p>\n            <div class=\"author-links\">\n              <a href=\"/about/\">关于作者</a>\n              <span>·</span>\n              <a href=\"/contact/\">纠错与联系</a>\n              <span>·</span>\n              <a href=\"mailto:fulin.tian@icloud.com\">fulin.tian@icloud.com</a>\n            </div>\n          </div>\n        </section>\n\n        <div class=\"article-bottom\">\n          <div class=\"prev-next\">\n            ")
+    ; __line = 203
     ;  if (next) { 
     ; __append("\n              <a href=\"/tool/")
-    ; __line = 186
+    ; __line = 204
     ; __append(escapeFn( next.slug ))
     ; __append("/\">\n                <span>上一篇</span>\n                <strong>")
-    ; __line = 188
+    ; __line = 206
     ; __append(escapeFn( next.title.split(' - ')[0] ))
     ; __append("</strong>\n              </a>\n            ")
-    ; __line = 190
+    ; __line = 208
     ;  } 
     ; __append("\n            ")
-    ; __line = 191
+    ; __line = 209
     ;  if (prev) { 
     ; __append("\n              <a href=\"/tool/")
-    ; __line = 192
+    ; __line = 210
     ; __append(escapeFn( prev.slug ))
     ; __append("/\">\n                <span>下一篇</span>\n                <strong>")
-    ; __line = 194
+    ; __line = 212
     ; __append(escapeFn( prev.title.split(' - ')[0] ))
     ; __append("</strong>\n              </a>\n            ")
-    ; __line = 196
+    ; __line = 214
     ;  } 
     ; __append("\n          </div>\n          <div class=\"tag-cloud tag-cloud--bottom\">\n            ")
-    ; __line = 199
+    ; __line = 217
     ;  (post.tags || []).forEach(function(t) { 
     ; __append("\n              <a href=\"/tag/")
-    ; __line = 200
+    ; __line = 218
     ; __append(escapeFn( encodeURIComponent(t) ))
     ; __append("/\">")
     ; __append(escapeFn( t ))
     ; __append("</a>\n            ")
-    ; __line = 201
+    ; __line = 219
     ;  }) 
     ; __append("\n          </div>\n        </div>\n      </article>\n\n      <aside class=\"sidebar sidebar--article\">\n        ")
-    ; __line = 207
+    ; __line = 225
     ; __append( include('partials/ad', { slot: 'article-side-top' }) )
     ; __append("\n\n        <section class=\"side-card\">\n          <h2>相关")
-    ; __line = 210
+    ; __line = 228
     ; __append(escapeFn( post.kind === 'news' ? '资讯' : '工具' ))
     ; __append("</h2>\n          <div class=\"related-list\">\n            ")
-    ; __line = 212
+    ; __line = 230
     ;  related.forEach(function(p) { 
     ; __append("\n              <a href=\"/tool/")
-    ; __line = 213
+    ; __line = 231
     ; __append(escapeFn( p.slug ))
     ; __append("/\" class=\"related-item\">\n                ")
-    ; __line = 214
+    ; __line = 232
     ;  if (p.cover && p.cover.url) { 
     ; __append("\n                  <img src=\"")
-    ; __line = 215
+    ; __line = 233
     ; __append(escapeFn( p.cover.url ))
     ; __append("\" alt=\"\">\n                ")
-    ; __line = 216
+    ; __line = 234
     ;  } else { 
     ; __append("\n                  <span class=\"letter-tile\" style=\"background-color: ")
-    ; __line = 217
+    ; __line = 235
     ; __append(escapeFn( p.cover ? p.cover.color : '#e5484d' ))
     ; __append("\">")
     ; __append(escapeFn( p.cover ? p.cover.letter : 'AI' ))
     ; __append("</span>\n                ")
-    ; __line = 218
+    ; __line = 236
     ;  } 
     ; __append("\n                <span><strong>")
-    ; __line = 219
+    ; __line = 237
     ; __append(escapeFn( p.title.split(' - ')[0] ))
     ; __append("</strong><em>")
     ; __append(escapeFn( p.categoryName ))
     ; __append("</em></span>\n              </a>\n            ")
-    ; __line = 221
+    ; __line = 239
     ;  }) 
     ; __append("\n            ")
-    ; __line = 222
+    ; __line = 240
     ;  if (!related.length) { 
     ; __append("<p class=\"muted\">暂无相关内容。</p>")
     ;  } 
     ; __append("\n          </div>\n        </section>\n\n        <section class=\"side-card\">\n          <h2>最新内容</h2>\n          <ol class=\"rank-list\">\n            ")
-    ; __line = 229
+    ; __line = 247
     ;  (latest || []).slice(0, 6).forEach(function(p, i) { 
     ; __append("\n              <li>\n                <span class=\"rank-no\">")
-    ; __line = 231
+    ; __line = 249
     ; __append(escapeFn( i + 1 ))
     ; __append("</span>\n                <a href=\"/tool/")
-    ; __line = 232
+    ; __line = 250
     ; __append(escapeFn( p.slug ))
     ; __append("/\">\n                  <strong>")
-    ; __line = 233
+    ; __line = 251
     ; __append(escapeFn( p.title.split(' - ')[0] ))
     ; __append("</strong>\n                  <span>")
-    ; __line = 234
+    ; __line = 252
     ; __append(escapeFn( p.kind === 'news' ? p.publishedAt.slice(0, 10) : p.categoryName ))
     ; __append("</span>\n                </a>\n              </li>\n            ")
-    ; __line = 237
+    ; __line = 255
     ;  }) 
     ; __append("\n          </ol>\n        </section>\n\n        ")
-    ; __line = 241
+    ; __line = 259
     ; __append( include('partials/ad', { slot: 'article-side-bottom' }) )
     ; __append("\n      </aside>\n    </div>\n  </div>\n</main>\n")
-    ; __line = 246
+    ; __line = 264
   return __output;
 } catch (e) {
   rethrow(e, __lines, __filename, __line, escapeFn);

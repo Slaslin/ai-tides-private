@@ -31,116 +31,109 @@ const INFO_PAGES = {
   '/about': {
     eyebrow: '关于我们',
     title: '关于 AI 潮汐',
-    lead: 'AI 潮汐是一个聚焦 AI 资讯与工具的站点：持续跟进模型、Agent 与厂商的重要变化，并收录真正值得用起来的 AI 产品。',
+    lead: 'AI 潮汐是一个聚焦 AI 资讯与实用工具的中文独立站点：持续跟进大模型、AI 编程与 Agent 生态变化，收录并实测真正值得上手的 AI 产品。',
     content: `
 <section class="section-block section-block--first">
   <h2>关于本站</h2>
-  <p>AI 潮汐持续收录值得用的 AI 工具，并跟进 AI 行业的实时热点。工具库覆盖对话助手、模型平台、生图生视频、编程与 Agent 等方向，每篇都附官网直达与上手路径；资讯则关注模型发布、厂商动态与机会型变化。</p>
-  <p>收录的产品以官方信息和公开资料为准，展示顺序独立判断，不随商业合作改变。我们筛选噪声，只留下值得关注的变化，帮你更快看懂 AI 世界正在发生什么。</p>
+  <p>AI 潮汐由独立开发者维护，专注于筛选和整理值得使用的 AI 工具与行业一手动态。工具库覆盖对话助手、模型平台、生图生视频、AI 编程与 Agent 工作流等方向，每篇均附官网直达、价格门槛与上手路径；资讯栏目持续跟踪模型发布、厂商动态与落地案例。</p>
+  <p>收录的产品均以官方文档、公开说明与实际体验为准，展示顺序保持独立判断，不因商业合作影响客观评价。我们希望替读者过滤信息噪声，帮你更快看懂 AI 行业正在发生什么。</p>
 </section>
 <section class="section-block">
-  <h2>内容标准</h2>
-  <ul>
-    <li>来源优先：资讯和工具页尽量锚定官方公告、官方文档或公开信息，并保留原始链接供读者核对。</li>
-    <li>原创解读：每篇文章都会补充事件背景、行业影响、适用场景和行动建议，而不是简单转载官方摘要。</li>
-    <li>及时纠错：发现信息偏差可通过 <a href="/contact/">联系我们</a> 提交，核对后会更新文章并保留来源。</li>
-    <li>AI 辅助透明：部分内容使用 AI 辅助整理，编辑负责核对关键事实、结构与可读性。</li>
-  </ul>
+  <h2>作者与主理人介绍</h2>
+  <p><strong>田富林（Fulin Tian）</strong>，AI 潮汐站长与主理人，长期从事 Web 应用开发、自动化工作流搭建与 AI 工具一线实测。日常高频使用各类大模型 API、AI 编程 IDE 与内容生产工具，创建 AI 潮汐的初衷是把分散在海内外社区的工具资料、版本更新与使用经验沉淀为结构化、可复用的中文参考。</p>
+  <p>如果你有工具推荐、评测需求或合作想法，欢迎直接通过邮件 <a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a> 与我联系。</p>
 </section>
 <section class="section-block">
-  <h2>为什么关注我们</h2>
+  <h2>内容与编辑标准</h2>
   <ul>
-    <li>热点速递：模型与行业动态持续更新。</li>
-    <li>精选优先：过滤噪音，只留值得关注的变化。</li>
-    <li>上手可用：工具附官网与真实使用路径。</li>
-    <li>可验证：每篇资讯和工具都保留官网、原文或来源入口。</li>
+    <li>来源优先：资讯和工具页均锚定官方公告、官方文档或可验证的公开资料，并保留原始链接供读者核对。</li>
+    <li>实用导向：不只罗列产品名录，而是补充适用场景、版本差异、费用说明与实际使用路径。</li>
+    <li>人工核验与持续修订：编辑会定期核对关键事实、官网链接与功能变化，下架失效入口并更新过时内容。</li>
+    <li>及时纠错：发现任何信息偏差或链接失效，欢迎通过 <a href="/contact/">联系我们</a> 反馈，核实后会第一时间修订。</li>
   </ul>
 </section>
 <section class="section-block">
   <h2>联系我们</h2>
   <ul class="plain-list">
-    <li>合作与收录：到 <a href="/partner/">收录与合作</a> 页面提交。</li>
-    <li>邮箱：<a href="mailto:contact@ai-blog.cloud">contact@ai-blog.cloud</a></li>
+    <li>主理人邮箱：<a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a>（通常在 1–3 个工作日内回复）</li>
+    <li>合作与收录：到 <a href="/partner/">收录与合作</a> 页面提交产品信息。</li>
   </ul>
-  <p>我们会在收到信息后尽快回复。涉及付费的合作都会先确认方案再加入。</p>
-</section>
-<section class="section-block">
-  <h2>隐私政策</h2>
-  <p>本站主要提供公开内容浏览，不要求注册或登录。仅在您主动填写收录申请、联系表单时，我们会收到您提供的名称、联系方式与产品信息，用于处理申请与回复。</p>
-  <p>本站在获得 Google / Microsoft 广告授权后可能展示广告，广告服务商会使用 Cookie 或类似技术来提供与您相关的广告。您可以在浏览器设置中管理相关偏好。</p>
-  <p>提交的信息仅用于收录审核、回复与合作确认，不会出售或用于无关推广。您可以随时通过 <a href="/contact/">联系我们</a> 要求查看、更正或删除已提交的个人信息。</p>
-</section>
-<section class="section-block">
-  <h2>服务条款</h2>
-  <p>本站收录的工具与资讯仅供参考，信息以官方发布为准。我们尽量保证准确性，但不承诺内容绝对无误，不对因依赖本站信息产生的损失负责。</p>
-  <p>产品页与文章中的外部链接来自第三方网站，访问与使用风险由第三方承担。本站原创内容版权归本站所有；第三方商标、图标与截图归其各自权利人所有，仅用于介绍与展示。</p>
+  <p>涉及付费推广或商务合作的条目都会提前确认方案，并在页面清晰标注。</p>
 </section>`,
   },
   '/contact': {
     eyebrow: '联系我们',
     title: '联系我们',
-    lead: '有合作、收录或功能建议，欢迎通过以下方式与我们沟通。',
+    lead: '欢迎就产品收录、商务合作、内容纠错或版权事宜与 AI 潮汐主理人联系。',
     content: `
 <section class="section-block section-block--first">
   <h2>联系方式</h2>
   <ul class="plain-list">
-    <li>邮箱：contact@ai-blog.cloud</li>
-    <li>合作收录：到 <a href="/partner/">收录与合作</a> 页面提交。</li>
+    <li>主理人邮箱：<a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a></li>
+    <li>工具收录与商务合作：前往 <a href="/partner/">收录与合作</a> 页面在线提交产品资料。</li>
   </ul>
-  <p>我们会在收到信息后尽快回复。涉及付费的合作都会先确认方案再加入，请您留意甄别。</p>
+  <p>收到邮件或表单后，我们通常会在 1–3 个工作日内人工核对并回复。所有涉及付费的合作都会先与您邮件确认方案，请留意甄别。</p>
 </section>
 <section class="section-block">
-  <h2>纠错与建议</h2>
-  <p>如果你发现文章中的事实、价格、链接或产品信息有误，请把页面链接和正确信息发送到 <a href="mailto:contact@ai-blog.cloud">contact@ai-blog.cloud</a>，我们会核对来源并尽快修订。</p>
+  <h2>内容纠错与建议</h2>
+  <p>如果你发现文章中的事实、定价、功能描述或官网链接存在偏差，请把对应页面网址与正确信息发送至 <a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a>，核对官方来源后会尽快修订。</p>
+</section>
+<section class="section-block">
+  <h2>版权与侵权通知</h2>
+  <p>如您认为本站展示的文字、产品截图或外部链接涉及您的合法权益，请携带权属说明与具体页面链接发邮件至 <a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a>，我们将在核实后及时处理或下架。</p>
 </section>`,
   },
   '/privacy': {
     eyebrow: '隐私政策',
     title: '隐私政策',
-    lead: '我们尽量少收集数据，并清楚说明用途。请在使用本站前阅读本政策。',
+    lead: '本政策说明 AI 潮汐（https://ai-blog.cloud）如何收集、使用和保护您的信息，以及第三方广告与统计服务的 Cookie 使用说明。最近更新：2026年12月。',
     content: `
 <section class="section-block section-block--first">
-  <h2>我们收集什么</h2>
-  <p>本站主要提供公开内容浏览，不要求注册或登录。仅在您主动填写收录申请、联系表单时，我们会收到您提供的名称、联系方式与产品信息，用于处理申请与回复。</p>
+  <h2>一、我们收集的信息</h2>
+  <p>本站面向公众开放浏览，不要求您注册账号或登录。仅在您主动填写 <a href="/partner/">收录与合作</a> 表单或通过电子邮件联系我们时，我们会收到您自愿提供的联系人称呼、邮箱、联系方式及产品资料，仅用于审核收录、沟通回复及合作跟进。</p>
 </section>
 <section class="section-block">
-  <h2>访问统计</h2>
-  <p>本站会记录去标识化的页面访问统计，例如访问日期、来源类型和页面浏览情况，用于了解内容质量并改进站点。我们不会将这类统计用于识别个人身份。</p>
-  <p>本站使用 Google Analytics 了解页面访问情况，它可能通过 Cookie 或类似技术收集访问数据。你可以通过浏览器设置管理相关偏好。</p>
+  <h2>二、Cookie、Google AdSense 与第三方广告说明</h2>
+  <p>本站可能会展示由 Google AdSense 或其他第三方广告合作伙伴提供的广告。包括 Google 在内的第三方供应商会使用 Cookie（例如 Google 广告 Cookie）根据用户此前对本网站或其他网站的访问记录来投放相关性更高的广告。</p>
+  <ul>
+    <li>Google 使用广告 Cookie 后，Google 及其合作伙伴能够根据您对本站及互联网上其他网站的访问记录向您展示广告。</li>
+    <li>您可以随时访问 <a href="https://adssettings.google.com/" rel="nofollow noopener" target="_blank">Google 广告设置</a> 选择停用个性化广告。</li>
+    <li>您也可以访问 <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a> 了解并管理第三方供应商用于个性化广告的 Cookie，或直接在浏览器设置中禁用 Cookie。</li>
+  </ul>
 </section>
 <section class="section-block">
-  <h2>第三方服务</h2>
-  <p>本站在获得 Google / Microsoft 广告授权后可能展示广告，广告服务商会使用 Cookie 或类似技术来提供与您相关的广告。您可以在浏览器设置中管理相关偏好。</p>
+  <h2>三、访问统计与 Google Analytics</h2>
+  <p>为评估内容质量与改进浏览体验，本站使用 Google Analytics 4 以及站内去标识化的页面浏览统计来汇总页面访问量、热门栏目和设备类型。我们不会将统计数据用于识别特定个人身份，也不会向第三方出售用户数据。</p>
 </section>
 <section class="section-block">
-  <h2>数据用途与安全</h2>
-  <p>提交的信息仅用于收录审核、回复与合作确认，不会出售或用于无关推广。我们采取合理措施保护这些信息，但任何网络传输都无法保证绝对安全。</p>
+  <h2>四、外部链接</h2>
+  <p>本站文章与工具页包含指向第三方产品官网的外部链接。点击离开本站后，您的数据将受目标网站的隐私政策约束，建议您在提供个人信息前阅读对应网站的隐私条款。</p>
 </section>
 <section class="section-block">
-  <h2>您的权利</h2>
-  <p>您可以随时通过 <a href="/contact/">联系我们</a> 要求查看、更正或删除您提交的个人信息。</p>
+  <h2>五、数据安全与您的权利</h2>
+  <p>我们采取合理的技术与管理措施保护您主动提交的联系资料。您可以随时发邮件至 <a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a>，要求查阅、更正或删除您此前提交的个人信息。</p>
 </section>`,
   },
   '/terms': {
     eyebrow: '服务条款',
     title: '服务条款',
-    lead: '使用本站即表示您同意以下条款，请在使用前阅读。',
+    lead: '访问或使用 AI 潮汐（https://ai-blog.cloud）即表示您同意遵守以下条款。最近更新：2026年12月。',
     content: `
 <section class="section-block section-block--first">
-  <h2>内容与免责声明</h2>
-  <p>本站收录的工具与资讯仅供参考，信息以官方发布为准。我们尽量保证准确性，但不承诺内容绝对无误，不对因依赖本站信息产生的损失负责。</p>
+  <h2>一、服务范围与免责声明</h2>
+  <p>本站发布的 AI 工具介绍、价格整理与行业资讯仅供信息参考，具体产品功能、收费标准与服务可用性请以各产品官方最新公告为准。我们力求内容准确并持续修订，但不对信息的绝对完整性或时效性作担保，不对因依赖本站信息产生的直接或间接损失承担责任。</p>
 </section>
 <section class="section-block">
-  <h2>外部链接</h2>
-  <p>产品页与文章中的外部链接来自第三方网站，访问与使用风险由第三方承担。</p>
+  <h2>二、第三方链接与服务</h2>
+  <p>本站包含指向第三方网站、工具或开源项目的链接。本站不控制第三方网站的内容、隐私政策或服务稳定性，您访问或购买第三方产品产生的风险与责任由您与对应服务方自行承担。</p>
 </section>
 <section class="section-block">
-  <h2>知识产权</h2>
-  <p>本站原创内容版权归本站所有；第三方商标、图标与截图归其各自权利人所有，仅用于介绍与展示。</p>
+  <h2>三、知识产权与合理使用</h2>
+  <p>本站原创整理的评测文章、站点设计与结构化编排归 AI 潮汐所有，未经许可不得恶意镜像、批量抓取或用于商业转载。页面中引用的第三方商标、品牌图标与产品界面截图归其各自权利人所有，仅用于客观介绍与指引。</p>
 </section>
 <section class="section-block">
-  <h2>条款变更</h2>
-  <p>我们可能不定期更新本条款，变更后会在本页生效。继续使用本站即视为接受更新后的条款。</p>
+  <h2>四、条款修订与联系</h2>
+  <p>我们可能随业务发展或法律法规变化更新本条款，修订内容发布在本页后即生效。如对本条款有疑问，请联系 <a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a>。</p>
 </section>`,
   },
 };
@@ -325,7 +318,6 @@ async function route(context, database) {
   const posts = await db.listPosts(database);
   const published = postsLib.getPublished(posts);
   const pathname = path.length > 1 ? path.replace(/\/+$/, '') : path;
-  await maybeRecordPageVisit(context, database, url, path, pathname);
 
   if (path === '/' || path === '') {
     return renderHome(env, request, config, published);
@@ -337,13 +329,13 @@ async function route(context, database) {
 
   let match;
   if ((match = pathname.match(/^\/category\/([^/]+)$/))) {
-    return renderCategory(env, request, config, posts, match[1]);
+    return renderCategory(env, request, config, posts, match[1], url);
   }
   if ((match = pathname.match(/^\/tool\/([^/]+)$/))) {
     return renderTool(env, request, config, posts, match[1]);
   }
   if ((match = pathname.match(/^\/tag\/([^/]+)$/))) {
-    return renderTag(env, request, config, posts, match[1]);
+    return renderTag(env, request, config, posts, match[1], url);
   }
 
   if (path === '/rss.xml') return renderRss(config, published);
@@ -378,6 +370,60 @@ function isBotUserAgent(ua) {
   const value = String(ua || '').trim();
   if (!value) return true;
   return BOT_UA_RE.test(value);
+}
+
+async function recordBeaconPageView(context, database) {
+  const { request } = context;
+  const noContent = () => new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+  try {
+    if (!database || !db.recordPageVisit) return noContent();
+    if (isBotUserAgent(request.headers.get('user-agent'))) return noContent();
+    const purpose = String(request.headers.get('sec-purpose') || request.headers.get('purpose') || '').toLowerCase();
+    if (purpose.includes('prefetch') || purpose.includes('prerender')) return noContent();
+
+    let rawPath = '/';
+    try {
+      const body = await request.json();
+      rawPath = String((body && body.path) || '/').trim();
+    } catch {
+      return noContent();
+    }
+    if (!rawPath.startsWith('/')) return noContent();
+    const pathOnly = rawPath.split('?')[0].split('#')[0];
+    const pathname = pathOnly.length > 1 ? pathOnly.replace(/\/+$/, '') : pathOnly;
+    const isPage =
+      pathOnly === '/' ||
+      pathname === '/search' ||
+      pathname === '/partner' ||
+      pathname === '/about' ||
+      pathname === '/contact' ||
+      pathname === '/privacy' ||
+      pathname === '/terms' ||
+      TRAFFIC_PAGE_RE.test(pathname);
+    if (!isPage) return noContent();
+
+    const fp = await pageFingerprint(context);
+    const date = beijingDateKey(new Date());
+    const work = (async () => {
+      await db.recordPageVisit(database, { date, fingerprint: fp });
+      const slugMatch = /^\/tool\/([^/]+)$/.exec(pathname);
+      if (slugMatch && db.recordPostView) {
+        let slug = slugMatch[1];
+        try { slug = decodeURIComponent(slug); } catch {}
+        await db.recordPostView(database, { slug, date });
+      }
+    })().catch((err) => {
+      console.error('beacon pv error:', err);
+    });
+    if (context.waitUntil) {
+      context.waitUntil(work);
+    } else {
+      await work;
+    }
+  } catch (err) {
+    console.error('beacon pv handler error:', err);
+  }
+  return noContent();
 }
 
 async function maybeRecordPageVisit(context, database, url, path, pathname) {
@@ -468,7 +514,7 @@ async function commonLocals(env, request, config, published, pathname) {
     adsenseClient: config.adsenseClient,
     googleAnalyticsId: config.googleAnalyticsId,
     adsenseSlots: config.adsenseSlots,
-    contactEmail: String(env.CONTACT_EMAIL || '1534838732@qq.com'),
+    contactEmail: String(env.CONTACT_EMAIL || 'fulin.tian@icloud.com'),
     currentPath: pathname || '/',
   };
 }
@@ -477,28 +523,57 @@ function databaseFromEnv(env) {
   return env && env.DB ? env.DB : null;
 }
 
-async function renderPage(env, request, config, locals, status = 200) {
-  const edgeCache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
-  const cacheable =
-    edgeCache &&
-    status === 200 &&
-    request.method === 'GET' &&
-    !request.headers.get('cookie');
-  const cacheKey = cacheable ? new Request(request.url, { method: 'GET' }) : null;
+const DEFAULT_PAGE_SIZE = 18;
 
-  if (cacheable) {
-    const hit = await edgeCache.match(cacheKey);
-    if (hit) return hit;
+function paginateItems(allItems, url, basePath, extraQuery = '', pageSize = DEFAULT_PAGE_SIZE) {
+  const totalItems = allItems.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const rawPage = Number(url && url.searchParams ? url.searchParams.get('page') : 1);
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.min(Math.floor(rawPage), totalPages) : 1;
+  const start = (page - 1) * pageSize;
+  const items = allItems.slice(start, start + pageSize);
+
+  const pageUrl = (n) => {
+    const params = [];
+    if (extraQuery) params.push(extraQuery);
+    if (n > 1) params.push(`page=${n}`);
+    return params.length ? `${basePath}?${params.join('&')}` : basePath;
+  };
+
+  const pages = [];
+  if (totalPages > 1) {
+    const keep = new Set([1, totalPages]);
+    for (let i = Math.max(1, page - 2); i <= Math.min(totalPages, page + 2); i++) {
+      keep.add(i);
+    }
+    const sorted = Array.from(keep).sort((a, b) => a - b);
+    let last = 0;
+    for (const n of sorted) {
+      if (last && n - last > 1) {
+        pages.push({ ellipsis: true });
+      }
+      pages.push({ num: n, current: n === page, url: pageUrl(n) });
+      last = n;
+    }
   }
 
+  return {
+    items,
+    page,
+    totalPages,
+    totalItems,
+    prevUrl: page > 1 ? pageUrl(page - 1) : null,
+    nextUrl: page < totalPages ? pageUrl(page + 1) : null,
+    pages,
+    canonicalPath: pageUrl(page),
+  };
+}
+
+async function renderPage(env, request, config, locals, status = 200) {
   const view = locals.view || 'home';
   const body = views.renderTemplate(view, locals);
   const html = views.renderTemplate('layout', { ...locals, body });
-  const response = utils.html(html, status, { 'cache-control': 'public, max-age=60' });
-  if (cacheable) {
-    await edgeCache.put(cacheKey, response.clone());
-  }
-  return response;
+  return utils.html(html, status, { 'cache-control': 'public, max-age=60' });
 }
 
 async function renderHome(env, request, config, published) {
@@ -564,17 +639,19 @@ async function renderInfo(env, request, config, published, path) {
   });
 }
 
-async function renderCategory(env, request, config, posts, slug) {
+async function renderCategory(env, request, config, posts, slug, url) {
   if (LEGACY_CATEGORY_REDIRECTS[slug]) {
     return utils.redirect(`/category/${LEGACY_CATEGORY_REDIRECTS[slug]}/`, 301);
   }
   const category = postsLib.CATEGORIES.find((c) => c.slug === slug);
   if (!category) return render404(env, request, config, postsLib.getPublished(posts));
   const published = postsLib.getPublished(posts);
-  const items = category.aggregate
+  const allItems = category.aggregate
     ? published.filter((p) => p.kind === 'tool')
     : published.filter((p) => p.category === category.slug);
-  if (category.kind === 'tool') items.sort(toolSort);
+  if (category.kind === 'tool') allItems.sort(toolSort);
+  const basePath = `/category/${category.slug}/`;
+  const pagination = paginateItems(allItems, url, basePath);
   const locals = await commonLocals(env, request, config, published, `/category/${category.slug}`);
   const subtitle = category.kind === 'news'
     ? '模型发布、Agent 生态与厂商动态，帮你快速跟上 AI 新变化。'
@@ -584,13 +661,14 @@ async function renderCategory(env, request, config, posts, slug) {
   return renderPage(env, request, config, {
     ...locals,
     view: 'list',
-    pageTitle: `${category.name} - ${config.siteName}`,
+    pageTitle: pagination.page > 1 ? `${category.name}（第 ${pagination.page} 页） - ${config.siteName}` : `${category.name} - ${config.siteName}`,
     pageDescription: `浏览 ${category.name} 分类下的最新 AI 资讯与工具内容。`,
-    canonical: `${config.siteUrl}/category/${category.slug}/`,
-    currentPath: `/category/${category.slug}/`,
+    canonical: `${config.siteUrl}${pagination.canonicalPath}`,
+    currentPath: basePath,
     title: category.name,
     subtitle,
-    items,
+    items: pagination.items,
+    pagination,
     emptyText:
       category.kind === 'news'
         ? '该分类暂时还没有资讯，稍后再来看看。'
@@ -625,7 +703,7 @@ async function renderTool(env, request, config, posts, slug) {
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
         url,
-        author: { '@type': 'Organization', name: config.siteName },
+        author: { '@type': 'Person', name: '田富林', url: `${config.siteUrl}/about/` },
         publisher: { '@type': 'Organization', name: config.siteName },
         mainEntityOfPage: url,
       },
@@ -664,7 +742,7 @@ async function renderTool(env, request, config, posts, slug) {
   });
 }
 
-async function renderTag(env, request, config, posts, rawTag) {
+async function renderTag(env, request, config, posts, rawTag, url) {
   let decoded = rawTag;
   try {
     decoded = decodeURIComponent(rawTag);
@@ -674,39 +752,43 @@ async function renderTag(env, request, config, posts, rawTag) {
     (t) => t.name === decoded || t.name === rawTag || t.slug === rawTag || t.slug === decoded
   );
   if (!tag) return render404(env, request, config, published);
-  const items = published.filter((p) => (p.tags || []).includes(tag.name));
+  const allItems = published.filter((p) => (p.tags || []).includes(tag.name));
+  const basePath = `/tag/${tag.slug}/`;
+  const pagination = paginateItems(allItems, url, basePath);
   const locals = await commonLocals(env, request, config, published, `/tag/${tag.slug}`);
   return renderPage(env, request, config, {
     ...locals,
     view: 'list',
-    pageTitle: `标签：${tag.name} - ${config.siteName}`,
+    pageTitle: pagination.page > 1 ? `标签：${tag.name}（第 ${pagination.page} 页） - ${config.siteName}` : `标签：${tag.name} - ${config.siteName}`,
     pageDescription: `浏览标签 ${tag.name} 下的最新内容。`,
-    canonical: `${config.siteUrl}/tag/${tag.slug}/`,
-    currentPath: `/tag/${tag.slug}/`,
+    canonical: `${config.siteUrl}${pagination.canonicalPath}`,
+    currentPath: basePath,
     title: tag.name,
-    subtitle: `共 ${items.length} 篇文章`,
-    items,
+    subtitle: `共 ${allItems.length} 篇文章`,
+    items: pagination.items,
+    pagination,
     emptyText: '该标签下暂时没有内容。',
   });
 }
 
 async function renderSearch(env, request, config, published, url) {
   const q = String(url.searchParams.get('q') || '').trim();
-  const items = postsLib.searchPosts(published, q);
+  const allItems = postsLib.searchPosts(published, q);
+  const extraQuery = q ? `q=${encodeURIComponent(q)}` : '';
+  const pagination = paginateItems(allItems, url, '/search/', extraQuery);
   const locals = await commonLocals(env, request, config, published, '/search/');
   return renderPage(env, request, config, {
     ...locals,
     view: 'list',
     pageTitle: q ? `搜索：${q} - ${config.siteName}` : `搜索 - ${config.siteName}`,
     pageDescription: q ? `搜索“${q}”的结果` : '搜索本站收录的 AI 工具。',
-    canonical: q
-      ? `${config.siteUrl}/search/?q=${encodeURIComponent(q)}`
-      : `${config.siteUrl}/search/`,
+    canonical: `${config.siteUrl}${pagination.canonicalPath}`,
     currentPath: '/search/',
     q,
     title: q ? `搜索“${q}”` : '搜索',
-    subtitle: q ? `找到 ${items.length} 条结果` : '输入关键词查找 AI 工具',
-    items,
+    subtitle: q ? `找到 ${allItems.length} 条结果` : '输入关键词查找 AI 工具',
+    items: pagination.items,
+    pagination,
     emptyText: q
       ? `没有找到与“${q}”相关的内容，换个关键词试试。`
       : '输入关键词开始搜索。',
@@ -832,6 +914,10 @@ async function apiRoute(context, database, url) {
   const { request, env } = context;
   const path = url.pathname;
   const method = request.method;
+
+  if (path === '/api/pv' && method === 'POST') {
+    return recordBeaconPageView(context, database);
+  }
 
   if (path === '/api/health' && method === 'GET') {
     const posts = await db.listPosts(database);
@@ -974,7 +1060,7 @@ async function submitPartnerSubmission(context, database) {
   };
   await db.insertPartnerSubmission(database, record);
 
-  const to = String(env.CONTACT_EMAIL || '1534838732@qq.com').trim();
+  const to = String(env.CONTACT_EMAIL || 'fulin.tian@icloud.com').trim();
   const lines = [
     `产品 / 站点：${name}`,
     `官网地址：${url}`,

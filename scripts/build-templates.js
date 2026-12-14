@@ -38,7 +38,7 @@ const LOCALS = {
   ],
   list: [
     'currentPath', 'title', 'subtitle', 'q', 'items', 'categories', 'tags',
-    'emptyText', 'siteName', 'siteUrl',
+    'emptyText', 'siteName', 'siteUrl', 'pagination',
   ],
   tool: ['post', 'toc', 'related', 'latest', 'prev', 'next', 'canonical', 'siteName', 'siteUrl'],
   partner: ['siteName', 'siteUrl', 'contactEmail'],

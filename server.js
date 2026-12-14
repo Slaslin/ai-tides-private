@@ -18,7 +18,7 @@ const ADSENSE_SLOTS = (() => {
   try { return process.env.ADSENSE_SLOTS ? JSON.parse(process.env.ADSENSE_SLOTS) : {}; }
   catch { return {}; }
 })();
-  const CONTACT_EMAIL = process.env.CONTACT_EMAIL || '1534838732@qq.com';
+  const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'fulin.tian@icloud.com';
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -277,94 +277,87 @@ const INFO_PAGES = {
   '/about': {
     eyebrow: '关于我们',
     title: '关于 AI 潮汐',
-    lead: 'AI 潮汐是一个聚焦 AI 资讯与工具的站点：持续跟进模型、Agent 与厂商的重要变化，并收录真正值得用起来的 AI 产品。',
+    lead: 'AI 潮汐是一个聚焦 AI 资讯与实用工具的中文独立站点：持续跟进大模型、AI 编程与 Agent 生态变化，收录并实测真正值得上手的 AI 产品。',
     content: `
 <section class="section-block section-block--first">
   <h2>关于本站</h2>
-  <p>AI 潮汐持续收录值得用的 AI 工具，并跟进 AI 行业的实时热点。工具库覆盖对话助手、模型平台、生图生视频、编程与 Agent 等方向，每篇都附官网直达与上手路径；资讯则关注模型发布、厂商动态与机会型变化。</p>
-  <p>收录的产品以官方信息和公开资料为准，展示顺序独立判断，不随商业合作改变。我们筛选噪声，只留下值得关注的变化，帮你更快看懂 AI 世界正在发生什么。</p>
+  <p>AI 潮汐由独立开发者维护，专注于筛选和整理值得使用的 AI 工具与行业一手动态。工具库覆盖对话助手、模型平台、生图生视频、AI 编程与 Agent 工作流等方向，每篇均附官网直达、价格门槛与上手路径；资讯栏目持续跟踪模型发布、厂商动态与落地案例。</p>
+  <p>收录的产品均以官方文档、公开说明与实际体验为准，展示顺序保持独立判断，不因商业合作影响客观评价。我们希望替读者过滤信息噪声，帮你更快看懂 AI 行业正在发生什么。</p>
 </section>
 <section class="section-block">
-  <h2>内容标准</h2>
-  <ul>
-    <li>来源优先：资讯和工具页尽量锚定官方公告、官方文档或公开信息，并保留原始链接供读者核对。</li>
-    <li>原创解读：每篇文章都会补充事件背景、行业影响、适用场景和行动建议，而不是简单转载官方摘要。</li>
-    <li>及时纠错：发现信息偏差可通过 <a href="/contact/">联系我们</a> 提交，核对后会更新文章并保留来源。</li>
-    <li>AI 辅助透明：部分内容使用 AI 辅助整理，编辑负责核对关键事实、结构与可读性。</li>
-  </ul>
+  <h2>作者与主理人介绍</h2>
+  <p><strong>田富林（Fulin Tian）</strong>，AI 潮汐站长与主理人，长期从事 Web 应用开发、自动化工作流搭建与 AI 工具一线实测。日常高频使用各类大模型 API、AI 编程 IDE 与内容生产工具，创建 AI 潮汐的初衷是把分散在海内外社区的工具资料、版本更新与使用经验沉淀为结构化、可复用的中文参考。</p>
+  <p>如果你有工具推荐、评测需求或合作想法，欢迎直接通过邮件 <a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a> 与我联系。</p>
 </section>
 <section class="section-block">
-  <h2>为什么关注我们</h2>
+  <h2>内容与编辑标准</h2>
   <ul>
-    <li>热点速递：模型与行业动态持续更新。</li>
-    <li>精选优先：过滤噪音，只留值得关注的变化。</li>
-    <li>上手可用：工具附官网与真实使用路径。</li>
-    <li>可验证：每篇资讯和工具都保留官网、原文或来源入口。</li>
+    <li>来源优先：资讯和工具页均锚定官方公告、官方文档或可验证的公开资料，并保留原始链接供读者核对。</li>
+    <li>实用导向：不只罗列产品名录，而是补充适用场景、版本差异、费用说明与实际使用路径。</li>
+    <li>人工核验与持续修订：编辑会定期核对关键事实、官网链接与功能变化，下架失效入口并更新过时内容。</li>
+    <li>及时纠错：发现任何信息偏差或链接失效，欢迎通过 <a href="/contact/">联系我们</a> 反馈，核实后会第一时间修订。</li>
   </ul>
 </section>
 <section class="section-block">
   <h2>联系我们</h2>
   <ul class="plain-list">
-    <li>合作与收录：到 <a href="/partner/">收录与合作</a> 页面提交。</li>
-    <li>邮箱：<a href="mailto:contact@ai-blog.cloud">contact@ai-blog.cloud</a></li>
+    <li>主理人邮箱：<a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a>（通常在 1–3 个工作日内回复）</li>
+    <li>合作与收录：到 <a href="/partner/">收录与合作</a> 页面提交产品信息。</li>
   </ul>
-  <p>我们会在收到信息后尽快回复。涉及付费的合作都会先确认方案再加入。</p>
-</section>
-<section class="section-block">
-  <h2>隐私政策</h2>
-  <p>本站主要提供公开内容浏览，不要求注册或登录。仅在您主动填写收录申请、联系表单时，我们会收到您提供的名称、联系方式与产品信息，用于处理申请与回复。</p>
-  <p>本站在获得 Google / Microsoft 广告授权后可能展示广告，广告服务商会使用 Cookie 或类似技术来提供与您相关的广告。您可以在浏览器设置中管理相关偏好。</p>
-  <p>提交的信息仅用于收录审核、回复与合作确认，不会出售或用于无关推广。您可以随时通过 <a href="/contact/">联系我们</a> 要求查看、更正或删除已提交的个人信息。</p>
-</section>
-<section class="section-block">
-  <h2>服务条款</h2>
-  <p>本站收录的工具与资讯仅供参考，信息以官方发布为准。我们尽量保证准确性，但不承诺内容绝对无误，不对因依赖本站信息产生的损失负责。</p>
-  <p>产品页与文章中的外部链接来自第三方网站，访问与使用风险由第三方承担。本站原创内容版权归本站所有；第三方商标、图标与截图归其各自权利人所有，仅用于介绍与展示。</p>
+  <p>涉及付费推广或商务合作的条目都会提前确认方案，并在页面清晰标注。</p>
 </section>`,
   },
   '/contact': {
     eyebrow: '联系我们',
     title: '联系我们',
-    lead: '有合作、收录或功能建议，欢迎通过以下方式与我们沟通。',
+    lead: '欢迎就产品收录、商务合作、内容纠错或版权事宜与 AI 潮汐主理人联系。',
     content: `
 <section class="section-block section-block--first">
   <h2>联系方式</h2>
   <ul class="plain-list">
-    <li>邮箱：contact@ai-blog.cloud</li>
-    <li>合作收录：到 <a href="/partner/">收录与合作</a> 页面提交。</li>
+    <li>主理人邮箱：<a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a></li>
+    <li>工具收录与商务合作：前往 <a href="/partner/">收录与合作</a> 页面在线提交产品资料。</li>
   </ul>
-  <p>我们会在收到信息后尽快回复。涉及付费的合作都会先确认方案再加入，请您留意甄别。</p>
+  <p>收到邮件或表单后，我们通常会在 1–3 个工作日内人工核对并回复。所有涉及付费的合作都会先与您邮件确认方案，请留意甄别。</p>
 </section>
 <section class="section-block">
-  <h2>纠错与建议</h2>
-  <p>如果你发现文章中的事实、价格、链接或产品信息有误，请把页面链接和正确信息发送到 <a href="mailto:contact@ai-blog.cloud">contact@ai-blog.cloud</a>，我们会核对来源并尽快修订。</p>
+  <h2>内容纠错与建议</h2>
+  <p>如果你发现文章中的事实、定价、功能描述或官网链接存在偏差，请把对应页面网址与正确信息发送至 <a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a>，核对官方来源后会尽快修订。</p>
+</section>
+<section class="section-block">
+  <h2>版权与侵权通知</h2>
+  <p>如您认为本站展示的文字、产品截图或外部链接涉及您的合法权益，请携带权属说明与具体页面链接发邮件至 <a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a>，我们将在核实后及时处理或下架。</p>
 </section>`,
   },
   '/privacy': {
     eyebrow: '隐私政策',
     title: '隐私政策',
-    lead: '我们尽量少收集数据，并清楚说明用途。请在使用本站前阅读本政策。',
+    lead: '本政策说明 AI 潮汐（https://ai-blog.cloud）如何收集、使用和保护您的信息，以及第三方广告与统计服务的 Cookie 使用说明。最近更新：2026年12月。',
     content: `
 <section class="section-block section-block--first">
-  <h2>我们收集什么</h2>
-  <p>本站主要提供公开内容浏览，不要求注册或登录。仅在您主动填写收录申请、联系表单时，我们会收到您提供的名称、联系方式与产品信息，用于处理申请与回复。</p>
+  <h2>一、我们收集的信息</h2>
+  <p>本站面向公众开放浏览，不要求您注册账号或登录。仅在您主动填写 <a href="/partner/">收录与合作</a> 表单或通过电子邮件联系我们时，我们会收到您自愿提供的联系人称呼、邮箱、联系方式及产品资料，仅用于审核收录、沟通回复及合作跟进。</p>
 </section>
 <section class="section-block">
-  <h2>访问统计</h2>
-  <p>本站会记录去标识化的页面访问统计，例如访问日期、来源类型和页面浏览情况，用于了解内容质量并改进站点。我们不会将这类统计用于识别个人身份。</p>
-  <p>本站使用 Google Analytics 了解页面访问情况，它可能通过 Cookie 或类似技术收集访问数据。你可以通过浏览器设置管理相关偏好。</p>
+  <h2>二、Cookie、Google AdSense 与第三方广告说明</h2>
+  <p>本站可能会展示由 Google AdSense 或其他第三方广告合作伙伴提供的广告。包括 Google 在内的第三方供应商会使用 Cookie（例如 Google 广告 Cookie）根据用户此前对本网站或其他网站的访问记录来投放相关性更高的广告。</p>
+  <ul>
+    <li>Google 使用广告 Cookie 后，Google 及其合作伙伴能够根据您对本站及互联网上其他网站的访问记录向您展示广告。</li>
+    <li>您可以随时访问 <a href="https://adssettings.google.com/" rel="nofollow noopener" target="_blank">Google 广告设置</a> 选择停用个性化广告。</li>
+    <li>您也可以访问 <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a> 了解并管理第三方供应商用于个性化广告的 Cookie，或直接在浏览器设置中禁用 Cookie。</li>
+  </ul>
 </section>
 <section class="section-block">
-  <h2>第三方服务</h2>
-  <p>本站在获得 Google / Microsoft 广告授权后可能展示广告，广告服务商会使用 Cookie 或类似技术来提供与您相关的广告。您可以在浏览器设置中管理相关偏好。</p>
+  <h2>三、访问统计与 Google Analytics</h2>
+  <p>为评估内容质量与改进浏览体验，本站使用 Google Analytics 4 以及站内去标识化的页面浏览统计来汇总页面访问量、热门栏目和设备类型。我们不会将统计数据用于识别特定个人身份，也不会向第三方出售用户数据。</p>
 </section>
 <section class="section-block">
-  <h2>数据用途与安全</h2>
-  <p>提交的信息仅用于收录审核、回复与合作确认，不会出售或用于无关推广。我们采取合理措施保护这些信息，但任何网络传输都无法保证绝对安全。</p>
+  <h2>四、外部链接</h2>
+  <p>本站文章与工具页包含指向第三方产品官网的外部链接。点击离开本站后，您的数据将受目标网站的隐私政策约束，建议您在提供个人信息前阅读对应网站的隐私条款。</p>
 </section>
 <section class="section-block">
-  <h2>您的权利</h2>
-  <p>您可以随时通过 <a href="/contact/">联系我们</a> 要求查看、更正或删除您提交的个人信息。</p>
+  <h2>五、数据安全与您的权利</h2>
+  <p>我们采取合理的技术与管理措施保护您主动提交的联系资料。您可以随时发邮件至 <a href="mailto:fulin.tian@icloud.com">fulin.tian@icloud.com</a>，要求查阅、更正或删除您此前提交的个人信息。</p>
 </section>`,
   },
   '/terms': {
